@@ -18,3 +18,4 @@ xcuserdata/
 *.xcuserstate
 *.xcresult
 Secrets.xcconfig
+ios/NovaBank-iOS/Config/Local.xcconfig

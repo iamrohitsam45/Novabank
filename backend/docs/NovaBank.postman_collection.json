@@ -99,7 +99,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"status\": \"ok\",\n  \"uptimeSeconds\": 1\n}"
+              "body": "{\n  \"status\": \"ok\",\n  \"uptimeSeconds\": 2\n}"
             }
           ]
         },
@@ -260,7 +260,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"6d93dbe2-0c0b-43fc-b747-358c3e40822c\",\n    \"expiresAt\": \"2026-12-22T18:21:32.298Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"25c5ccff-6524-49a1-9f58-ede8fd1a71c6\",\n    \"expiresAt\": \"2026-12-22T19:03:53.098Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
             }
           ]
         },
@@ -355,7 +355,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"59fe8b36-2666-426d-a585-9e0d423d0924\",\n    \"expiresAt\": \"2026-12-22T18:21:31.756Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"c46d1984-4262-44bc-ae6c-4e4932377f10\",\n    \"expiresAt\": \"2026-12-22T19:03:52.603Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
             }
           ]
         },
@@ -450,7 +450,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"status\": \"AUTHENTICATED\",\n  \"tokens\": {\n    \"accessToken\": \"<accessToken>\",\n    \"refreshToken\": \"<refreshToken>\",\n    \"expiresIn\": 900,\n    \"sessionId\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\"\n  },\n  \"user\": {\n    \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n    \"email\": \"aarav@demo.novabank.app\",\n    \"fullName\": \"Aarav Mehta\",\n    \"hasPin\": true\n  }\n}"
+              "body": "{\n  \"status\": \"AUTHENTICATED\",\n  \"tokens\": {\n    \"accessToken\": \"<accessToken>\",\n    \"refreshToken\": \"<refreshToken>\",\n    \"expiresIn\": 900,\n    \"sessionId\": \"2dff04fa-c660-4723-b0a9-1b864dd0853e\"\n  },\n  \"user\": {\n    \"id\": \"082cc19c-bbb3-4b7f-9a9a-d44949d9816f\",\n    \"email\": \"aarav@demo.novabank.app\",\n    \"fullName\": \"Aarav Mehta\",\n    \"hasPin\": true\n  }\n}"
             }
           ]
         },
@@ -545,7 +545,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accessToken\": \"<accessToken>\",\n  \"refreshToken\": \"<refreshToken>\",\n  \"expiresIn\": 900,\n  \"sessionId\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\"\n}"
+              "body": "{\n  \"accessToken\": \"<accessToken>\",\n  \"refreshToken\": \"<refreshToken>\",\n  \"expiresIn\": 900,\n  \"sessionId\": \"2dff04fa-c660-4723-b0a9-1b864dd0853e\"\n}"
             }
           ]
         },
@@ -679,7 +679,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"challenge\": {\n    \"challengeId\": \"db005ae4-7d54-42ef-9259-43a9809be9c8\",\n    \"expiresAt\": \"2026-12-22T18:21:32.314Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+              "body": "{\n  \"challenge\": {\n    \"challengeId\": \"73eac62b-fb22-481a-8ac9-e6fe61a61311\",\n    \"expiresAt\": \"2026-12-22T19:03:53.113Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
             }
           ]
         },
@@ -1037,7 +1037,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"fullName\": \"Aarav Mehta\",\n  \"totalAvailableMinor\": 59000340,\n  \"savingsMinor\": 21000000,\n  \"currentMinor\": 38000340,\n  \"accounts\": [\n    {\n      \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n    },\n    {\n      \"id\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.806Z\"\n    }\n  ],\n  \"card\": {\n    \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n    \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n    \"maskedNumber\": \"DEMO •••• •••• 2918\",\n    \"cardholderName\": \"AARAV MEHTA\",\n    \"expiryMonth\": 12,\n    \"expiryYear\": 2030,\n    \"status\": \"ACTIVE\",\n    \"perTransactionLimitMinor\": 5000000,\n    \"monthlyLimitMinor\": 20000000,\n    \"onlineEnabled\": true,\n    \"internationalEnabled\": false,\n    \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n  },\n  \"recentTransactions\": [\n    {\n      \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n      \"reference\": \"NB261222-4BYT8T598M\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"5d435ce2-58b4-4e8b-9696-da699bd5b514\",\n      \"reference\": \"NB261222-VB9Y7SR7MS\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"incomeMinor\": 9500000,\n  \"expensesMinor\": 1654030,\n  \"topCategories\": [\n    {\n      \"category\": \"FOOD\",\n      \"amountMinor\": 684720,\n      \"transactionCount\": 4,\n      \"percentage\": 41,\n      \"previousMinor\": 739580\n    },\n    {\n      \"category\": \"SHOPPING\",\n      \"amountMinor\": 388389,\n      \"transactionCount\": 1,\n      \"percentage\": 23,\n      \"previousMinor\": 962683\n    }\n  ],\n  \"unreadCount\": 2,\n  \"asOf\": \"2026-12-22T18:16:31.981Z\"\n}"
+              "body": "{\n  \"fullName\": \"Aarav Mehta\",\n  \"totalAvailableMinor\": 59000340,\n  \"savingsMinor\": 21000000,\n  \"currentMinor\": 38000340,\n  \"accounts\": [\n    {\n      \"id\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:58:49.792Z\"\n    },\n    {\n      \"id\": \"7e91e91a-b1ec-4ad3-a388-07e3335e6be2\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:58:49.798Z\"\n    }\n  ],\n  \"card\": {\n    \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n    \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n    \"maskedNumber\": \"DEMO •••• •••• 3679\",\n    \"cardholderName\": \"AARAV MEHTA\",\n    \"expiryMonth\": 12,\n    \"expiryYear\": 2030,\n    \"status\": \"ACTIVE\",\n    \"perTransactionLimitMinor\": 5000000,\n    \"monthlyLimitMinor\": 20000000,\n    \"onlineEnabled\": true,\n    \"internationalEnabled\": false,\n    \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n  },\n  \"recentTransactions\": [\n    {\n      \"id\": \"db7e5919-a672-4bef-a27d-a1128775c15f\",\n      \"reference\": \"NB261223-44KPBBTMTH\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"41e09323-f494-47ed-8777-aab36a0397e1\",\n      \"reference\": \"NB261223-LH7XATVMMX\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"incomeMinor\": 9500000,\n  \"expensesMinor\": 1654030,\n  \"topCategories\": [\n    {\n      \"category\": \"FOOD\",\n      \"amountMinor\": 684720,\n      \"transactionCount\": 4,\n      \"percentage\": 41,\n      \"previousMinor\": 739580\n    },\n    {\n      \"category\": \"SHOPPING\",\n      \"amountMinor\": 388389,\n      \"transactionCount\": 1,\n      \"percentage\": 23,\n      \"previousMinor\": 962683\n    }\n  ],\n  \"unreadCount\": 2,\n  \"asOf\": \"2026-12-22T18:58:52.851Z\"\n}"
             }
           ]
         }
@@ -1095,7 +1095,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n    },\n    {\n      \"id\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.806Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:58:49.792Z\"\n    },\n    {\n      \"id\": \"7e91e91a-b1ec-4ad3-a388-07e3335e6be2\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:58:49.798Z\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -1166,7 +1166,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"1c2a6504-9b7b-45c2-8ba8-bb74a2c4af86\",\n  \"type\": \"SAVINGS\",\n  \"nickname\": \"Rainy day\",\n  \"accountNumber\": \"NOVA1199702844\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 0,\n  \"ledgerMinor\": 0,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:32.401Z\"\n}"
+              "body": "{\n  \"id\": \"672747d7-b8c9-4186-97d9-29935f01b2e7\",\n  \"type\": \"SAVINGS\",\n  \"nickname\": \"Rainy day\",\n  \"accountNumber\": \"NOVA5017541763\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 0,\n  \"ledgerMinor\": 0,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:58:53.167Z\"\n}"
             }
           ]
         },
@@ -1298,7 +1298,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Everyday\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n}"
+              "body": "{\n  \"id\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Everyday\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:58:49.792Z\"\n}"
             }
           ]
         },
@@ -1381,7 +1381,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Household\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n}"
+              "body": "{\n  \"id\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Household\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:58:49.792Z\"\n}"
             }
           ]
         },
@@ -1448,7 +1448,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"heldMinor\": 0,\n  \"asOf\": \"2026-12-22T18:16:32.009Z\"\n}"
+              "body": "{\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"heldMinor\": 0,\n  \"asOf\": \"2026-12-22T18:58:52.886Z\"\n}"
             }
           ]
         },
@@ -1557,7 +1557,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"account\": {\n    \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n    \"type\": \"CURRENT\",\n    \"nickname\": \"Everyday\",\n    \"accountNumber\": \"NOVA1000000016\",\n    \"status\": \"ACTIVE\",\n    \"currency\": \"INR\",\n    \"availableMinor\": 38000340,\n    \"ledgerMinor\": 38000340,\n    \"dailyTransferLimitMinor\": 20000000,\n    \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n  },\n  \"from\": \"2026-11-30T18:30:00.000Z\",\n  \"to\": \"2026-12-31T18:30:00.000Z\",\n  \"openingMinor\": 32154370,\n  \"closingMinor\": 38000340,\n  \"totalCreditsMinor\": 9500000,\n  \"totalDebitsMinor\": 3654030,\n  \"lines\": [\n    {\n      \"transactionId\": \"92024a9b-f53d-45e6-a817-88482b60528a\",\n      \"date\": \"2026-12-01T05:30:00.000Z\",\n      \"reference\": \"NB261222-7ETUJD3628\",\n      \"description\": \"From Demo Employer Pvt Ltd\",\n      \"direction\": \"CREDIT\",\n      \"amountMinor\": 9500000,\n      \"balanceMinor\": 41654370\n    },\n    {\n      \"transactionId\": \"c434cbdb-86ee-4e3a-a00c-7dedb4b5ec09\",\n      \"date\": \"2026-12-02T05:30:00.000Z\",\n      \"reference\": \"NB261222-VJA34YEJ9K\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 256500,\n      \"balanceMinor\": 41397870\n    }\n  ]\n}"
+              "body": "{\n  \"account\": {\n    \"id\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n    \"type\": \"CURRENT\",\n    \"nickname\": \"Everyday\",\n    \"accountNumber\": \"NOVA1000000016\",\n    \"status\": \"ACTIVE\",\n    \"currency\": \"INR\",\n    \"availableMinor\": 38000340,\n    \"ledgerMinor\": 38000340,\n    \"dailyTransferLimitMinor\": 20000000,\n    \"createdAt\": \"2026-12-22T18:58:49.792Z\"\n  },\n  \"from\": \"2026-11-30T18:30:00.000Z\",\n  \"to\": \"2026-12-31T18:30:00.000Z\",\n  \"openingMinor\": 32154370,\n  \"closingMinor\": 38000340,\n  \"totalCreditsMinor\": 9500000,\n  \"totalDebitsMinor\": 3654030,\n  \"lines\": [\n    {\n      \"transactionId\": \"b0a63ab7-3123-4ac1-bbf2-09cd3771a9ef\",\n      \"date\": \"2026-12-01T05:30:00.000Z\",\n      \"reference\": \"NB261223-Y8GZYU6925\",\n      \"description\": \"From Demo Employer Pvt Ltd\",\n      \"direction\": \"CREDIT\",\n      \"amountMinor\": 9500000,\n      \"balanceMinor\": 41654370\n    },\n    {\n      \"transactionId\": \"ac3e2ac2-0aa5-4e0c-98cc-00586b5ee29e\",\n      \"date\": \"2026-12-02T05:30:00.000Z\",\n      \"reference\": \"NB261223-Q9B592J2RN\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 256500,\n      \"balanceMinor\": 41397870\n    }\n  ]\n}"
             }
           ]
         }
@@ -1649,7 +1649,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"77ce69c1-d8cb-4d70-a7e5-1beb6c3b2ee8\",\n  \"reference\": \"NB261222-JCRZ2JXCSR\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 25000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Diya Sharma\",\n  \"remarks\": \"Lunch\",\n  \"counterpartyName\": \"Diya Sharma\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:32.496Z\",\n  \"createdAt\": \"2026-12-22T18:16:32.496Z\"\n}"
+              "body": "{\n  \"id\": \"2c4ec6f6-24a0-4e60-bdec-caf27b41729e\",\n  \"reference\": \"NB261223-8PWA2HJA7Y\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 25000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Diya Sharma\",\n  \"remarks\": \"Lunch\",\n  \"counterpartyName\": \"Diya Sharma\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:58:53.267Z\",\n  \"createdAt\": \"2026-12-22T18:58:53.267Z\"\n}"
             }
           ]
         },
@@ -1714,7 +1714,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"ce06f48e-7f79-443f-b58d-47eb8bd56230\",\n  \"reference\": \"NB261222-B3TU7U4UFV\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"INTERNAL\",\n  \"amountMinor\": 1000000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Savings\",\n  \"remarks\": null,\n  \"counterpartyName\": null,\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-06T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-06T05:30:00.000Z\"\n}"
+              "body": "{\n  \"id\": \"71856411-423e-4fa6-be83-81294df9178e\",\n  \"reference\": \"NB261223-L8V9TPM6V5\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"INTERNAL\",\n  \"amountMinor\": 1000000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Savings\",\n  \"remarks\": null,\n  \"counterpartyName\": null,\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": \"7e91e91a-b1ec-4ad3-a388-07e3335e6be2\",\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-06T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-06T05:30:00.000Z\"\n}"
             }
           ]
         },
@@ -1767,7 +1767,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"232a4841-45f4-4033-8de2-4b6bf79f994d\",\n      \"name\": \"Diya Sharma\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000032\",\n      \"createdAt\": \"2026-12-22T18:16:30.368Z\"\n    },\n    {\n      \"id\": \"f73b7f3d-657f-4edd-8451-08febe7aa22d\",\n      \"name\": \"Kabir Nair\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000057\",\n      \"createdAt\": \"2026-12-22T18:16:30.370Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"76ea990f-4720-42e3-9bb5-d4e6919eb7c1\",\n      \"name\": \"Diya Sharma\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000032\",\n      \"createdAt\": \"2026-12-22T18:58:51.123Z\"\n    },\n    {\n      \"id\": \"dee038dd-f518-4137-ad94-827a967f52fe\",\n      \"name\": \"Kabir Nair\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000057\",\n      \"createdAt\": \"2026-12-22T18:58:51.125Z\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -1838,7 +1838,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"b0e7f8be-3722-4766-95a8-5ba7b993c407\",\n  \"name\": \"Diya Sharma\",\n  \"nickname\": \"Diya\",\n  \"accountNumber\": \"NOVA1000000032\",\n  \"createdAt\": \"2026-12-22T18:16:32.562Z\"\n}"
+              "body": "{\n  \"id\": \"9025ffa4-cdd3-49db-a4a2-176ddea13291\",\n  \"name\": \"Diya Sharma\",\n  \"nickname\": \"Diya\",\n  \"accountNumber\": \"NOVA1000000032\",\n  \"createdAt\": \"2026-12-22T18:58:53.323Z\"\n}"
             }
           ]
         },
@@ -1990,7 +1990,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"804a42da-067c-42b2-98b9-53080548fe32\",\n  \"status\": \"PENDING\"\n}"
+              "body": "{\n  \"id\": \"f4c12df8-367c-43a4-9133-be32e1668968\",\n  \"status\": \"PENDING\"\n}"
             }
           ]
         },
@@ -2189,7 +2189,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n      \"reference\": \"NB261222-4BYT8T598M\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"5d435ce2-58b4-4e8b-9696-da699bd5b514\",\n      \"reference\": \"NB261222-VB9Y7SR7MS\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"nextCursor\": \"6ae984f0-6a1e-4181-8acf-c41859587a27\"\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"db7e5919-a672-4bef-a27d-a1128775c15f\",\n      \"reference\": \"NB261223-44KPBBTMTH\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"41e09323-f494-47ed-8777-aab36a0397e1\",\n      \"reference\": \"NB261223-LH7XATVMMX\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"nextCursor\": \"7fc50660-82e5-4479-ad31-685531744e28\"\n}"
             }
           ]
         },
@@ -2254,7 +2254,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n  \"reference\": \"NB261222-4BYT8T598M\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n}"
+              "body": "{\n  \"id\": \"db7e5919-a672-4bef-a27d-a1128775c15f\",\n  \"reference\": \"NB261223-44KPBBTMTH\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n}"
             }
           ]
         },
@@ -2333,7 +2333,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n  \"reference\": \"NB261222-4BYT8T598M\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\",\n  \"disclaimer\": \"Simulated receipt. No real money was moved.\"\n}"
+              "body": "{\n  \"id\": \"db7e5919-a672-4bef-a27d-a1128775c15f\",\n  \"reference\": \"NB261223-44KPBBTMTH\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\",\n  \"disclaimer\": \"Simulated receipt. No real money was moved.\"\n}"
             }
           ]
         }
@@ -2391,7 +2391,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"maskedNumber\": \"DEMO •••• •••• 2918\",\n      \"cardholderName\": \"AARAV MEHTA\",\n      \"expiryMonth\": 12,\n      \"expiryYear\": 2030,\n      \"status\": \"ACTIVE\",\n      \"perTransactionLimitMinor\": 5000000,\n      \"monthlyLimitMinor\": 20000000,\n      \"onlineEnabled\": true,\n      \"internationalEnabled\": false,\n      \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"maskedNumber\": \"DEMO •••• •••• 3679\",\n      \"cardholderName\": \"AARAV MEHTA\",\n      \"expiryMonth\": 12,\n      \"expiryYear\": 2030,\n      \"status\": \"ACTIVE\",\n      \"perTransactionLimitMinor\": 5000000,\n      \"monthlyLimitMinor\": 20000000,\n      \"onlineEnabled\": true,\n      \"internationalEnabled\": false,\n      \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -2462,7 +2462,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"e0931907-8896-48b4-a9f3-bc75c8853786\",\n  \"accountId\": \"7720bdaa-c50c-4cfe-936b-2601bfb93579\",\n  \"maskedNumber\": \"DEMO •••• •••• 3142\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:32.599Z\"\n}"
+              "body": "{\n  \"id\": \"59ece546-1334-4936-80df-f2aa3ce8d14c\",\n  \"accountId\": \"1417448e-81c2-4e62-83b8-2c49c5e936e3\",\n  \"maskedNumber\": \"DEMO •••• •••• 4249\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:53.352Z\"\n}"
             }
           ]
         },
@@ -2529,7 +2529,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"FROZEN\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+              "body": "{\n  \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"maskedNumber\": \"DEMO •••• •••• 3679\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"FROZEN\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n}"
             }
           ]
         },
@@ -2596,7 +2596,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+              "body": "{\n  \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"maskedNumber\": \"DEMO •••• •••• 3679\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n}"
             }
           ]
         },
@@ -2681,7 +2681,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+              "body": "{\n  \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"maskedNumber\": \"DEMO •••• •••• 3679\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n}"
             }
           ]
         },
@@ -2766,7 +2766,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+              "body": "{\n  \"id\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"maskedNumber\": \"DEMO •••• •••• 3679\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:49.806Z\"\n}"
             }
           ]
         },
@@ -2833,7 +2833,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"d152903f-d9ed-415c-8481-85953cfff7e0\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 8511\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:32.656Z\"\n}"
+              "body": "{\n  \"id\": \"6967fb7a-303c-4947-91c4-68ebcad043b6\",\n  \"accountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"maskedNumber\": \"DEMO •••• •••• 4679\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:58:53.405Z\"\n}"
             }
           ]
         },
@@ -2934,7 +2934,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"4f8138d0-4d6b-4d1f-b246-4d7362760b7f\",\n  \"reference\": \"NB261222-9BV9RZCMBA\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"FOOD\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 32000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo Coffee House\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Demo Coffee House\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"d152903f-d9ed-415c-8481-85953cfff7e0\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:32.730Z\",\n  \"createdAt\": \"2026-12-22T18:16:32.730Z\"\n}"
+              "body": "{\n  \"id\": \"0bdaabe1-8326-4dfa-a8a8-70abc8c14665\",\n  \"reference\": \"NB261223-H5SK82SHPK\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"FOOD\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 32000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo Coffee House\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Demo Coffee House\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"6967fb7a-303c-4947-91c4-68ebcad043b6\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:58:53.465Z\",\n  \"createdAt\": \"2026-12-22T18:58:53.465Z\"\n}"
             }
           ]
         }
@@ -3247,7 +3247,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n      \"name\": \"Goa vacation\",\n      \"kind\": \"VACATION\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 6000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-05-15\",\n      \"suggestedMonthlyMinor\": 600000,\n      \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n    },\n    {\n      \"id\": \"ac172e68-3140-49e8-8b3a-69b02695f8a0\",\n      \"name\": \"Emergency fund\",\n      \"kind\": \"EMERGENCY_FUND\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 30000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-12-01\",\n      \"suggestedMonthlyMinor\": 2250000,\n      \"createdAt\": \"2026-12-22T18:16:28.858Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ad8c20da-5b81-45bb-a08e-9fe44c299151\",\n      \"name\": \"Goa vacation\",\n      \"kind\": \"VACATION\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 6000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-05-15\",\n      \"suggestedMonthlyMinor\": 600000,\n      \"createdAt\": \"2026-12-22T18:58:49.858Z\"\n    },\n    {\n      \"id\": \"6ea9bf90-a219-4128-9c4b-9fb3a32b5b78\",\n      \"name\": \"Emergency fund\",\n      \"kind\": \"EMERGENCY_FUND\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 30000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-12-01\",\n      \"suggestedMonthlyMinor\": 2250000,\n      \"createdAt\": \"2026-12-22T18:58:49.846Z\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -3318,7 +3318,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"3d71b1cc-9359-4727-99bd-282962586d57\",\n  \"name\": \"Goa trip\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 5000000,\n  \"savedMinor\": 0,\n  \"targetDate\": \"2027-12-01\",\n  \"suggestedMonthlyMinor\": 416667,\n  \"createdAt\": \"2026-12-22T18:16:32.775Z\"\n}"
+              "body": "{\n  \"id\": \"8f39213f-ccca-4b74-90b8-b04838a5d395\",\n  \"name\": \"Goa trip\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 5000000,\n  \"savedMinor\": 0,\n  \"targetDate\": \"2027-12-01\",\n  \"suggestedMonthlyMinor\": 416667,\n  \"createdAt\": \"2026-12-22T18:58:53.508Z\"\n}"
             }
           ]
         },
@@ -3383,7 +3383,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n}"
+              "body": "{\n  \"id\": \"ad8c20da-5b81-45bb-a08e-9fe44c299151\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:58:49.858Z\"\n}"
             }
           ]
         },
@@ -3466,7 +3466,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n}"
+              "body": "{\n  \"id\": \"ad8c20da-5b81-45bb-a08e-9fe44c299151\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:58:49.858Z\"\n}"
             }
           ]
         },
@@ -3595,7 +3595,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"goal\": {\n    \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3100000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 580000,\n    \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"eebfaca0-d857-4c3f-af8f-b9cee24d9116\",\n  \"reference\": \"NB261222-4GBPW7564F\"\n}"
+              "body": "{\n  \"goal\": {\n    \"id\": \"ad8c20da-5b81-45bb-a08e-9fe44c299151\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3100000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 580000,\n    \"createdAt\": \"2026-12-22T18:58:49.858Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"ec7ef7b1-3b81-4fa8-9a1a-776c7a1c920e\",\n  \"reference\": \"NB261223-P84SLJ7GKX\"\n}"
             }
           ]
         },
@@ -3696,7 +3696,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"goal\": {\n    \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3050000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 590000,\n    \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"06b76ab4-a22c-4928-8d45-e096a36ff943\",\n  \"reference\": \"NB261222-K6MMLGGLXG\"\n}"
+              "body": "{\n  \"goal\": {\n    \"id\": \"ad8c20da-5b81-45bb-a08e-9fe44c299151\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3050000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 590000,\n    \"createdAt\": \"2026-12-22T18:58:49.858Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"15e8b899-9114-4059-b105-3fa1ebdc37d0\",\n  \"reference\": \"NB261223-ULQ63GEDGD\"\n}"
             }
           ]
         }
@@ -3827,7 +3827,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"interpretation\": {\n    \"category\": \"FOOD\",\n    \"direction\": null,\n    \"from\": \"2026-10-31T18:30:00.000Z\",\n    \"to\": \"2026-11-30T18:30:00.000Z\",\n    \"text\": null,\n    \"minMinor\": 30000,\n    \"maxMinor\": null\n  },\n  \"items\": [\n    {\n      \"id\": \"6ae984f0-6a1e-4181-8acf-c41859587a27\",\n      \"reference\": \"NB261222-H5Y8FBC8HQ\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 228950,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-18T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"0f831ca8-cd68-4da1-b05c-bc9599656f02\",\n      \"reference\": \"NB261222-DHNQFKFJCY\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 140120,\n      \"currency\": \"INR\",\n      \"description\": \"Spice Route Kitchen\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Spice Route Kitchen\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-12T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-12T05:30:00.000Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"interpretation\": {\n    \"category\": \"FOOD\",\n    \"direction\": null,\n    \"from\": \"2026-10-31T18:30:00.000Z\",\n    \"to\": \"2026-11-30T18:30:00.000Z\",\n    \"text\": null,\n    \"minMinor\": 30000,\n    \"maxMinor\": null\n  },\n  \"items\": [\n    {\n      \"id\": \"7fc50660-82e5-4479-ad31-685531744e28\",\n      \"reference\": \"NB261223-DF6238DCT5\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 228950,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-18T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"cfaaa996-4e4f-4de1-82cf-299b98b1a628\",\n      \"reference\": \"NB261223-2V5HC5NEGK\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 140120,\n      \"currency\": \"INR\",\n      \"description\": \"Spice Route Kitchen\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Spice Route Kitchen\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"ea8915ba-4d55-4363-a7ce-08d0988d2d14\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-12T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-12T05:30:00.000Z\"\n    }\n  ]\n}"
             }
           ]
         }
@@ -3897,7 +3897,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n      \"code\": \"DEMO_POWER\",\n      \"name\": \"Demo City Power\",\n      \"category\": \"ELECTRICITY\"\n    },\n    {\n      \"id\": \"02d4fae0-27d3-410f-ada0-de941113553c\",\n      \"code\": \"DEMO_CARD\",\n      \"name\": \"Demo Credit Card\",\n      \"category\": \"CREDIT_CARD\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"c059a968-2789-4712-a510-91e38e0b4ad1\",\n      \"code\": \"DEMO_POWER\",\n      \"name\": \"Demo City Power\",\n      \"category\": \"ELECTRICITY\"\n    },\n    {\n      \"id\": \"b3faa616-9680-4f56-895d-417ffaab3f19\",\n      \"code\": \"DEMO_CARD\",\n      \"name\": \"Demo Credit Card\",\n      \"category\": \"CREDIT_CARD\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -3952,7 +3952,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"3af82d09-14f0-4c30-8e43-916019b87cec\",\n      \"nickname\": \"Home electricity\",\n      \"consumerNumber\": \"DEMO-770812\",\n      \"dueDay\": 10,\n      \"typicalAmountMinor\": 185000,\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"nextDueDate\": \"2027-01-10\"\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"1f132d8d-b189-47c3-8152-8d94b4390207\",\n      \"nickname\": \"Home electricity\",\n      \"consumerNumber\": \"DEMO-770812\",\n      \"dueDay\": 10,\n      \"typicalAmountMinor\": 185000,\n      \"biller\": {\n        \"id\": \"c059a968-2789-4712-a510-91e38e0b4ad1\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"nextDueDate\": \"2027-01-10\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -4025,7 +4025,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"693611d9-0166-4cbf-8367-6e06a51bc875\",\n  \"nickname\": \"Home power\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"dueDay\": 10,\n  \"typicalAmountMinor\": 180000,\n  \"biller\": {\n    \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n    \"code\": \"DEMO_POWER\",\n    \"name\": \"Demo City Power\",\n    \"category\": \"ELECTRICITY\"\n  },\n  \"nextDueDate\": \"2027-01-10\"\n}"
+              "body": "{\n  \"id\": \"1a8166fd-1e0b-471f-8c22-fb69a7737b5c\",\n  \"nickname\": \"Home power\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"dueDay\": 10,\n  \"typicalAmountMinor\": 180000,\n  \"biller\": {\n    \"id\": \"c059a968-2789-4712-a510-91e38e0b4ad1\",\n    \"code\": \"DEMO_POWER\",\n    \"name\": \"Demo City Power\",\n    \"category\": \"ELECTRICITY\"\n  },\n  \"nextDueDate\": \"2027-01-10\"\n}"
             }
           ]
         },
@@ -4141,7 +4141,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"2b8fc90d-7ea0-42a6-93ab-f9cf959dfa26\",\n  \"reference\": \"NB261222-5LM4U68CYJ\",\n  \"type\": \"BILL_PAYMENT\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"BILLS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 180000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo City Power\",\n  \"remarks\": \"Consumer DEMO-778812\",\n  \"counterpartyName\": \"Demo City Power\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:33.076Z\",\n  \"createdAt\": \"2026-12-22T18:16:33.076Z\"\n}"
+              "body": "{\n  \"id\": \"64eb933b-559c-42f7-9cd1-3dba223a2e75\",\n  \"reference\": \"NB261223-X6RZSXXCVX\",\n  \"type\": \"BILL_PAYMENT\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"BILLS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 180000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo City Power\",\n  \"remarks\": \"Consumer DEMO-778812\",\n  \"counterpartyName\": \"Demo City Power\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:58:53.752Z\",\n  \"createdAt\": \"2026-12-22T18:58:53.752Z\"\n}"
             }
           ]
         },
@@ -4194,7 +4194,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"8e8b2511-47c8-4bb4-9f6c-78500c129329\",\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"0869f61b-b219-4946-a78c-eda4577f0718\",\n        \"reference\": \"NB261222-7EM4AX94ER\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 206500,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-12-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-12-08T05:30:00.000Z\"\n      }\n    },\n    {\n      \"id\": \"70980d36-2f22-4c44-b347-0c1b91a300f1\",\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"2e633a4f-7528-4f3a-8414-dee7ed66b228\",\n        \"reference\": \"NB261222-3U7PVPUKC2\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 199200,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-11-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-11-08T05:30:00.000Z\"\n      }\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"e1496288-6cd2-4bca-be1b-71ce3947dc38\",\n      \"biller\": {\n        \"id\": \"c059a968-2789-4712-a510-91e38e0b4ad1\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"e1b977ca-1cfb-48fa-9f1a-7849d4555696\",\n        \"reference\": \"NB261223-GPEK338TFN\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 206500,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-12-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-12-08T05:30:00.000Z\"\n      }\n    },\n    {\n      \"id\": \"80a3834c-5f5e-4c09-b91d-889a37b227c6\",\n      \"biller\": {\n        \"id\": \"c059a968-2789-4712-a510-91e38e0b4ad1\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"17e97ae3-eea2-480d-9a2f-cb391351d763\",\n        \"reference\": \"NB261223-SP8MM5FYBV\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 199200,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"9f790dcb-c9d3-4928-8f8c-081c9398774e\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-11-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-11-08T05:30:00.000Z\"\n      }\n    }\n  ]\n}"
             }
           ]
         }
@@ -4284,7 +4284,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"64a616a6-b186-4884-96c0-033a3dc6513f\",\n      \"type\": \"LOGIN_ALERT\",\n      \"title\": \"New sign-in\",\n      \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n      \"link\": \"novabank://sessions\",\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:16:31.814Z\"\n    },\n    {\n      \"id\": \"79560c87-4884-4276-bb76-bd03d0602896\",\n      \"type\": \"SECURITY\",\n      \"title\": \"Welcome to NovaBank\",\n      \"body\": \"This is a simulated bank. No real money is involved.\",\n      \"link\": null,\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:16:29.449Z\"\n    }\n  ],\n  \"nextCursor\": null,\n  \"unreadCount\": 2\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"0b9a95b4-69ab-410b-9fee-744f28348191\",\n      \"type\": \"LOGIN_ALERT\",\n      \"title\": \"New sign-in\",\n      \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n      \"link\": \"novabank://sessions\",\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:58:52.654Z\"\n    },\n    {\n      \"id\": \"7b0a1f0a-c5df-45c5-a95f-93196263f04e\",\n      \"type\": \"SECURITY\",\n      \"title\": \"Welcome to NovaBank\",\n      \"body\": \"This is a simulated bank. No real money is involved.\",\n      \"link\": null,\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:58:50.390Z\"\n    }\n  ],\n  \"nextCursor\": null,\n  \"unreadCount\": 2\n}"
             }
           ]
         },
@@ -4406,7 +4406,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"64a616a6-b186-4884-96c0-033a3dc6513f\",\n  \"type\": \"LOGIN_ALERT\",\n  \"title\": \"New sign-in\",\n  \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n  \"link\": \"novabank://sessions\",\n  \"isRead\": true,\n  \"createdAt\": \"2026-12-22T18:16:31.814Z\"\n}"
+              "body": "{\n  \"id\": \"0b9a95b4-69ab-410b-9fee-744f28348191\",\n  \"type\": \"LOGIN_ALERT\",\n  \"title\": \"New sign-in\",\n  \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n  \"link\": \"novabank://sessions\",\n  \"isRead\": true,\n  \"createdAt\": \"2026-12-22T18:58:52.654Z\"\n}"
             }
           ]
         }
@@ -4464,7 +4464,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:16:28.787Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"system\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
+              "body": "{\n  \"id\": \"082cc19c-bbb3-4b7f-9a9a-d44949d9816f\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:58:49.783Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"system\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
             }
           ]
         },
@@ -4535,7 +4535,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:16:28.787Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"dark\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
+              "body": "{\n  \"id\": \"082cc19c-bbb3-4b7f-9a9a-d44949d9816f\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:58:49.783Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"dark\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
             }
           ]
         },
@@ -4689,7 +4689,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\",\n      \"deviceName\": \"iPhone 16 Pro\",\n      \"lastSeenAt\": \"2026-12-22T18:16:31.796Z\",\n      \"createdAt\": \"2026-12-22T18:16:31.796Z\",\n      \"isCurrent\": true\n    }\n  ]\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"2dff04fa-c660-4723-b0a9-1b864dd0853e\",\n      \"deviceName\": \"iPhone 16 Pro\",\n      \"lastSeenAt\": \"2026-12-22T18:58:52.638Z\",\n      \"createdAt\": \"2026-12-22T18:58:52.638Z\",\n      \"isCurrent\": true\n    }\n  ]\n}"
             }
           ]
         },

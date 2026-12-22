@@ -6,3 +6,5 @@ coverage
 !.env.example
 tests
 *.md
+docs
+!docs/response-examples.json

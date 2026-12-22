@@ -1,0 +1,37 @@
+# Local development stack: docker compose up --build
+# Ports are bound to 127.0.0.1 so the demo database is not reachable from the network.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: novabank
+      POSTGRES_PASSWORD: novabank_local
+      POSTGRES_DB: novabank
+    ports: ['127.0.0.1:5432:5432']
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U novabank']
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports: ['127.0.0.1:6379:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://novabank:novabank_local@postgres:5432/novabank
+      REDIS_URL: redis://redis:6379
+    # All interfaces, so a physical iPhone on your Wi-Fi can reach it.
+    ports: ['4000:4000']
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+volumes:
+  postgres-data:

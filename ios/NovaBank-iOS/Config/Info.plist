@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key><array><string>en</string><string>hi</string></array>
+	<key>CFBundleDisplayName</key><string>NovaBank</string>
+	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key><string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array><dict><key>CFBundleURLName</key><string>com.novabank.demo</string><key>CFBundleURLSchemes</key><array><string>novabank</string></array></dict></array>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>NovaBankAPIBaseURL</key><string>$(NOVABANK_API_BASE_URL)</string>
+	<key>NSFaceIDUsageDescription</key><string>Unlock NovaBank and confirm payments without typing your PIN.</string>
+	<key>NSLocalNetworkUsageDescription</key><string>Connect to a NovaBank server running on your own network during development.</string>
+	<key>NSSupportsLiveActivities</key><true/>
+	<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.novabank.demo.refresh</string></array>
+	<key>UIBackgroundModes</key><array><string>fetch</string></array>
+	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>AccentColor</string></dict>
+	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+</dict>
+</plist>

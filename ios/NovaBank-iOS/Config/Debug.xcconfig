@@ -1,0 +1,5 @@
+#include "Shared.xcconfig"
+// "$()" keeps // from starting a comment. On a physical iPhone, use your Mac's address in
+// Local.xcconfig, for example: http:/$()/192.168.1.20:4000
+NOVABANK_API_BASE_URL = http:/$()/localhost:4000
+#include? "Local.xcconfig"

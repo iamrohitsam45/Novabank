@@ -13,7 +13,7 @@ let package = Package(
             path: "NovaBank-iOS",
             exclude: [
                 "DesignSystem", "Resources", "Widgets", "LiveActivities", "NovaBankTests", "NovaBankUITests",
-                "Core/Security/KeychainStore.swift", "Core/Security/PBKDF2Hasher.swift", "Core/Security/SecureEnclaveSigner.swift", "Core/Storage/SwiftDataCache.swift",
+                "Core/Security/KeychainStore.swift", "Core/Security/PBKDF2Hasher.swift", "Core/Security/SecureEnclaveSigner.swift", "Core/Storage/SwiftDataCache.swift", "Core/Networking/NetworkMonitor.swift",
             ],
             sources: ["Domain", "Data", "Core", "App/DeepLink.swift", "Features/AIInsights/ViewModels", "Features/Accounts/ViewModels", "Features/Analytics/ViewModels", "Features/Authentication/ViewModels", "Features/BillPayments/ViewModels", "Features/Cards/ViewModels", "Features/Dashboard/ViewModels", "Features/Notifications/ViewModels", "Features/Profile/ViewModels", "Features/SavingsGoals/ViewModels", "Features/Transactions/ViewModels", "Features/Transfers/ViewModels"]
         ),

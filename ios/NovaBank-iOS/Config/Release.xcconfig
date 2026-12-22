@@ -1,0 +1,2 @@
+#include "Shared.xcconfig"
+NOVABANK_API_BASE_URL = https:/$()/novabank-api.onrender.com

@@ -1,0 +1,1022 @@
+{
+  "POST /auth/login": {
+    "status": "OTP_REQUIRED",
+    "challenge": {
+      "challengeId": "59fe8b36-2666-426d-a585-9e0d423d0924",
+      "expiresAt": "2026-12-22T18:21:31.756Z",
+      "demoCode": "123456"
+    }
+  },
+  "POST /auth/verify-otp": {
+    "status": "AUTHENTICATED",
+    "tokens": {
+      "accessToken": "<accessToken>",
+      "refreshToken": "<refreshToken>",
+      "expiresIn": 900,
+      "sessionId": "ce63489a-10e4-4771-9a27-1079ff6a028e"
+    },
+    "user": {
+      "id": "1fba3c70-9876-49a9-abfc-8ed0bd693cc1",
+      "email": "aarav@demo.novabank.app",
+      "fullName": "Aarav Mehta",
+      "hasPin": true
+    }
+  },
+  "GET /health": {
+    "status": "ok",
+    "uptimeSeconds": 1
+  },
+  "GET /health/ready": {
+    "status": "ready",
+    "database": "up",
+    "redis": "up"
+  },
+  "GET /dashboard": {
+    "fullName": "Aarav Mehta",
+    "totalAvailableMinor": 59000340,
+    "savingsMinor": 21000000,
+    "currentMinor": 38000340,
+    "accounts": [
+      {
+        "id": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "type": "CURRENT",
+        "nickname": "Everyday",
+        "accountNumber": "NOVA1000000016",
+        "status": "ACTIVE",
+        "currency": "INR",
+        "availableMinor": 38000340,
+        "ledgerMinor": 38000340,
+        "dailyTransferLimitMinor": 20000000,
+        "createdAt": "2026-12-22T18:16:28.799Z"
+      },
+      {
+        "id": "85f22279-4a2b-4af5-81a0-c81a64c052d3",
+        "type": "SAVINGS",
+        "nickname": "Savings",
+        "accountNumber": "NOVA1000000024",
+        "status": "ACTIVE",
+        "currency": "INR",
+        "availableMinor": 21000000,
+        "ledgerMinor": 21000000,
+        "dailyTransferLimitMinor": 20000000,
+        "createdAt": "2026-12-22T18:16:28.806Z"
+      }
+    ],
+    "card": {
+      "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+      "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+      "maskedNumber": "DEMO •••• •••• 2918",
+      "cardholderName": "AARAV MEHTA",
+      "expiryMonth": 12,
+      "expiryYear": 2030,
+      "status": "ACTIVE",
+      "perTransactionLimitMinor": 5000000,
+      "monthlyLimitMinor": 20000000,
+      "onlineEnabled": true,
+      "internationalEnabled": false,
+      "createdAt": "2026-12-22T18:16:28.828Z"
+    },
+    "recentTransactions": [
+      {
+        "id": "ec4f25ff-09eb-4e93-aec0-7a33de1633d1",
+        "reference": "NB261222-4BYT8T598M",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "ENTERTAINMENT",
+        "direction": "DEBIT",
+        "amountMinor": 99900,
+        "currency": "INR",
+        "description": "Galaxy Cinemas",
+        "remarks": null,
+        "counterpartyName": "Galaxy Cinemas",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-12-21T05:30:00.000Z",
+        "createdAt": "2026-12-21T05:30:00.000Z"
+      },
+      {
+        "id": "5d435ce2-58b4-4e8b-9696-da699bd5b514",
+        "reference": "NB261222-VB9Y7SR7MS",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "FOOD",
+        "direction": "DEBIT",
+        "amountMinor": 245820,
+        "currency": "INR",
+        "description": "Fresh Basket Groceries",
+        "remarks": null,
+        "counterpartyName": "Fresh Basket Groceries",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-12-18T05:30:00.000Z",
+        "createdAt": "2026-12-18T05:30:00.000Z"
+      }
+    ],
+    "incomeMinor": 9500000,
+    "expensesMinor": 1654030,
+    "topCategories": [
+      {
+        "category": "FOOD",
+        "amountMinor": 684720,
+        "transactionCount": 4,
+        "percentage": 41,
+        "previousMinor": 739580
+      },
+      {
+        "category": "SHOPPING",
+        "amountMinor": 388389,
+        "transactionCount": 1,
+        "percentage": 23,
+        "previousMinor": 962683
+      }
+    ],
+    "unreadCount": 2,
+    "asOf": "2026-12-22T18:16:31.981Z"
+  },
+  "GET /accounts": {
+    "items": [
+      {
+        "id": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "type": "CURRENT",
+        "nickname": "Everyday",
+        "accountNumber": "NOVA1000000016",
+        "status": "ACTIVE",
+        "currency": "INR",
+        "availableMinor": 38000340,
+        "ledgerMinor": 38000340,
+        "dailyTransferLimitMinor": 20000000,
+        "createdAt": "2026-12-22T18:16:28.799Z"
+      },
+      {
+        "id": "85f22279-4a2b-4af5-81a0-c81a64c052d3",
+        "type": "SAVINGS",
+        "nickname": "Savings",
+        "accountNumber": "NOVA1000000024",
+        "status": "ACTIVE",
+        "currency": "INR",
+        "availableMinor": 21000000,
+        "ledgerMinor": 21000000,
+        "dailyTransferLimitMinor": 20000000,
+        "createdAt": "2026-12-22T18:16:28.806Z"
+      }
+    ]
+  },
+  "GET /accounts/lookup": {
+    "accountNumber": "NOVA1000000032",
+    "name": "Diya S."
+  },
+  "GET /accounts/:id": {
+    "id": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "type": "CURRENT",
+    "nickname": "Everyday",
+    "accountNumber": "NOVA1000000016",
+    "status": "ACTIVE",
+    "currency": "INR",
+    "availableMinor": 38000340,
+    "ledgerMinor": 38000340,
+    "dailyTransferLimitMinor": 20000000,
+    "createdAt": "2026-12-22T18:16:28.799Z"
+  },
+  "GET /accounts/:id/balance": {
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "currency": "INR",
+    "availableMinor": 38000340,
+    "ledgerMinor": 38000340,
+    "heldMinor": 0,
+    "asOf": "2026-12-22T18:16:32.009Z"
+  },
+  "GET /accounts/:id/statement": {
+    "account": {
+      "id": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+      "type": "CURRENT",
+      "nickname": "Everyday",
+      "accountNumber": "NOVA1000000016",
+      "status": "ACTIVE",
+      "currency": "INR",
+      "availableMinor": 38000340,
+      "ledgerMinor": 38000340,
+      "dailyTransferLimitMinor": 20000000,
+      "createdAt": "2026-12-22T18:16:28.799Z"
+    },
+    "from": "2026-11-30T18:30:00.000Z",
+    "to": "2026-12-31T18:30:00.000Z",
+    "openingMinor": 32154370,
+    "closingMinor": 38000340,
+    "totalCreditsMinor": 9500000,
+    "totalDebitsMinor": 3654030,
+    "lines": [
+      {
+        "transactionId": "92024a9b-f53d-45e6-a817-88482b60528a",
+        "date": "2026-12-01T05:30:00.000Z",
+        "reference": "NB261222-7ETUJD3628",
+        "description": "From Demo Employer Pvt Ltd",
+        "direction": "CREDIT",
+        "amountMinor": 9500000,
+        "balanceMinor": 41654370
+      },
+      {
+        "transactionId": "c434cbdb-86ee-4e3a-a00c-7dedb4b5ec09",
+        "date": "2026-12-02T05:30:00.000Z",
+        "reference": "NB261222-VJA34YEJ9K",
+        "description": "Fresh Basket Groceries",
+        "direction": "DEBIT",
+        "amountMinor": 256500,
+        "balanceMinor": 41397870
+      }
+    ]
+  },
+  "GET /transfers/:id": {
+    "id": "ce06f48e-7f79-443f-b58d-47eb8bd56230",
+    "reference": "NB261222-B3TU7U4UFV",
+    "type": "TRANSFER",
+    "status": "COMPLETED",
+    "category": "TRANSFERS",
+    "direction": "INTERNAL",
+    "amountMinor": 1000000,
+    "currency": "INR",
+    "description": "Transfer to Savings",
+    "remarks": null,
+    "counterpartyName": null,
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": "85f22279-4a2b-4af5-81a0-c81a64c052d3",
+    "cardId": null,
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-06T05:30:00.000Z",
+    "createdAt": "2026-12-06T05:30:00.000Z"
+  },
+  "GET /beneficiaries": {
+    "items": [
+      {
+        "id": "232a4841-45f4-4033-8de2-4b6bf79f994d",
+        "name": "Diya Sharma",
+        "nickname": null,
+        "accountNumber": "NOVA1000000032",
+        "createdAt": "2026-12-22T18:16:30.368Z"
+      },
+      {
+        "id": "f73b7f3d-657f-4edd-8451-08febe7aa22d",
+        "name": "Kabir Nair",
+        "nickname": null,
+        "accountNumber": "NOVA1000000057",
+        "createdAt": "2026-12-22T18:16:30.370Z"
+      }
+    ]
+  },
+  "GET /money-requests": {
+    "items": []
+  },
+  "GET /transactions": {
+    "items": [
+      {
+        "id": "ec4f25ff-09eb-4e93-aec0-7a33de1633d1",
+        "reference": "NB261222-4BYT8T598M",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "ENTERTAINMENT",
+        "direction": "DEBIT",
+        "amountMinor": 99900,
+        "currency": "INR",
+        "description": "Galaxy Cinemas",
+        "remarks": null,
+        "counterpartyName": "Galaxy Cinemas",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-12-21T05:30:00.000Z",
+        "createdAt": "2026-12-21T05:30:00.000Z"
+      },
+      {
+        "id": "5d435ce2-58b4-4e8b-9696-da699bd5b514",
+        "reference": "NB261222-VB9Y7SR7MS",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "FOOD",
+        "direction": "DEBIT",
+        "amountMinor": 245820,
+        "currency": "INR",
+        "description": "Fresh Basket Groceries",
+        "remarks": null,
+        "counterpartyName": "Fresh Basket Groceries",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-12-18T05:30:00.000Z",
+        "createdAt": "2026-12-18T05:30:00.000Z"
+      }
+    ],
+    "nextCursor": "6ae984f0-6a1e-4181-8acf-c41859587a27"
+  },
+  "GET /transactions/:id": {
+    "id": "ec4f25ff-09eb-4e93-aec0-7a33de1633d1",
+    "reference": "NB261222-4BYT8T598M",
+    "type": "CARD_PURCHASE",
+    "status": "COMPLETED",
+    "category": "ENTERTAINMENT",
+    "direction": "DEBIT",
+    "amountMinor": 99900,
+    "currency": "INR",
+    "description": "Galaxy Cinemas",
+    "remarks": null,
+    "counterpartyName": "Galaxy Cinemas",
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": null,
+    "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-21T05:30:00.000Z",
+    "createdAt": "2026-12-21T05:30:00.000Z"
+  },
+  "GET /transactions/:id/receipt": {
+    "id": "ec4f25ff-09eb-4e93-aec0-7a33de1633d1",
+    "reference": "NB261222-4BYT8T598M",
+    "type": "CARD_PURCHASE",
+    "status": "COMPLETED",
+    "category": "ENTERTAINMENT",
+    "direction": "DEBIT",
+    "amountMinor": 99900,
+    "currency": "INR",
+    "description": "Galaxy Cinemas",
+    "remarks": null,
+    "counterpartyName": "Galaxy Cinemas",
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": null,
+    "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-21T05:30:00.000Z",
+    "createdAt": "2026-12-21T05:30:00.000Z",
+    "disclaimer": "Simulated receipt. No real money was moved."
+  },
+  "GET /cards": {
+    "items": [
+      {
+        "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "maskedNumber": "DEMO •••• •••• 2918",
+        "cardholderName": "AARAV MEHTA",
+        "expiryMonth": 12,
+        "expiryYear": 2030,
+        "status": "ACTIVE",
+        "perTransactionLimitMinor": 5000000,
+        "monthlyLimitMinor": 20000000,
+        "onlineEnabled": true,
+        "internationalEnabled": false,
+        "createdAt": "2026-12-22T18:16:28.828Z"
+      }
+    ]
+  },
+  "GET /analytics/overview": {
+    "month": "2026-12",
+    "incomeMinor": 9500000,
+    "expensesMinor": 1654030,
+    "savingsPercentage": 83,
+    "previousExpensesMinor": 2504546,
+    "highestCategory": "FOOD",
+    "categories": [
+      {
+        "category": "FOOD",
+        "amountMinor": 684720,
+        "transactionCount": 4,
+        "percentage": 41,
+        "previousMinor": 739580
+      },
+      {
+        "category": "SHOPPING",
+        "amountMinor": 388389,
+        "transactionCount": 1,
+        "percentage": 23,
+        "previousMinor": 962683
+      }
+    ],
+    "weekly": [
+      {
+        "week": 1,
+        "amountMinor": 432501
+      },
+      {
+        "week": 2,
+        "amountMinor": 813889
+      }
+    ],
+    "budgets": [
+      {
+        "category": "SHOPPING",
+        "limitMinor": 900000,
+        "spentMinor": 388389,
+        "percentage": 43
+      },
+      {
+        "category": "FOOD",
+        "limitMinor": 800000,
+        "spentMinor": 684720,
+        "percentage": 86
+      }
+    ]
+  },
+  "GET /analytics/trend": {
+    "items": [
+      {
+        "month": "2026-07",
+        "incomeMinor": 9500000,
+        "expensesMinor": 2096598
+      },
+      {
+        "month": "2026-08",
+        "incomeMinor": 9500000,
+        "expensesMinor": 2244542
+      }
+    ]
+  },
+  "GET /goals": {
+    "items": [
+      {
+        "id": "a521c436-b38d-4f19-b5bd-b298e581e8fa",
+        "name": "Goa vacation",
+        "kind": "VACATION",
+        "status": "ACTIVE",
+        "targetMinor": 6000000,
+        "savedMinor": 3000000,
+        "targetDate": "2027-05-15",
+        "suggestedMonthlyMinor": 600000,
+        "createdAt": "2026-12-22T18:16:28.870Z"
+      },
+      {
+        "id": "ac172e68-3140-49e8-8b3a-69b02695f8a0",
+        "name": "Emergency fund",
+        "kind": "EMERGENCY_FUND",
+        "status": "ACTIVE",
+        "targetMinor": 30000000,
+        "savedMinor": 3000000,
+        "targetDate": "2027-12-01",
+        "suggestedMonthlyMinor": 2250000,
+        "createdAt": "2026-12-22T18:16:28.858Z"
+      }
+    ]
+  },
+  "GET /goals/:id": {
+    "id": "a521c436-b38d-4f19-b5bd-b298e581e8fa",
+    "name": "Goa vacation",
+    "kind": "VACATION",
+    "status": "ACTIVE",
+    "targetMinor": 6000000,
+    "savedMinor": 3000000,
+    "targetDate": "2027-05-15",
+    "suggestedMonthlyMinor": 600000,
+    "createdAt": "2026-12-22T18:16:28.870Z"
+  },
+  "GET /insights": {
+    "source": "LOCAL",
+    "narrative": null,
+    "insights": [
+      {
+        "kind": "SUMMARY",
+        "title": "INR 16,540.30 spent this month",
+        "category": null,
+        "detail": "That is 34% less than all of last month."
+      },
+      {
+        "kind": "PATTERN",
+        "title": "Food is your biggest category",
+        "category": "FOOD",
+        "detail": "INR 6,847.20 across 4 payments, 41% of your spending."
+      }
+    ]
+  },
+  "GET /billers": {
+    "items": [
+      {
+        "id": "1d27570e-3f62-4fe2-8a85-07b212136836",
+        "code": "DEMO_POWER",
+        "name": "Demo City Power",
+        "category": "ELECTRICITY"
+      },
+      {
+        "id": "02d4fae0-27d3-410f-ada0-de941113553c",
+        "code": "DEMO_CARD",
+        "name": "Demo Credit Card",
+        "category": "CREDIT_CARD"
+      }
+    ]
+  },
+  "GET /billers/saved": {
+    "items": [
+      {
+        "id": "3af82d09-14f0-4c30-8e43-916019b87cec",
+        "nickname": "Home electricity",
+        "consumerNumber": "DEMO-770812",
+        "dueDay": 10,
+        "typicalAmountMinor": 185000,
+        "biller": {
+          "id": "1d27570e-3f62-4fe2-8a85-07b212136836",
+          "code": "DEMO_POWER",
+          "name": "Demo City Power",
+          "category": "ELECTRICITY"
+        },
+        "nextDueDate": "2027-01-10"
+      }
+    ]
+  },
+  "GET /bill-payments": {
+    "items": [
+      {
+        "id": "8e8b2511-47c8-4bb4-9f6c-78500c129329",
+        "biller": {
+          "id": "1d27570e-3f62-4fe2-8a85-07b212136836",
+          "code": "DEMO_POWER",
+          "name": "Demo City Power",
+          "category": "ELECTRICITY"
+        },
+        "consumerNumber": "DEMO-770812",
+        "transaction": {
+          "id": "0869f61b-b219-4946-a78c-eda4577f0718",
+          "reference": "NB261222-7EM4AX94ER",
+          "type": "BILL_PAYMENT",
+          "status": "COMPLETED",
+          "category": "BILLS",
+          "direction": "DEBIT",
+          "amountMinor": 206500,
+          "currency": "INR",
+          "description": "Demo City Power",
+          "remarks": "Consumer DEMO-770812",
+          "counterpartyName": "Demo City Power",
+          "failureCode": null,
+          "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+          "destinationAccountId": null,
+          "cardId": null,
+          "goalId": null,
+          "settlesAt": null,
+          "completedAt": "2026-12-08T05:30:00.000Z",
+          "createdAt": "2026-12-08T05:30:00.000Z"
+        }
+      },
+      {
+        "id": "70980d36-2f22-4c44-b347-0c1b91a300f1",
+        "biller": {
+          "id": "1d27570e-3f62-4fe2-8a85-07b212136836",
+          "code": "DEMO_POWER",
+          "name": "Demo City Power",
+          "category": "ELECTRICITY"
+        },
+        "consumerNumber": "DEMO-770812",
+        "transaction": {
+          "id": "2e633a4f-7528-4f3a-8414-dee7ed66b228",
+          "reference": "NB261222-3U7PVPUKC2",
+          "type": "BILL_PAYMENT",
+          "status": "COMPLETED",
+          "category": "BILLS",
+          "direction": "DEBIT",
+          "amountMinor": 199200,
+          "currency": "INR",
+          "description": "Demo City Power",
+          "remarks": "Consumer DEMO-770812",
+          "counterpartyName": "Demo City Power",
+          "failureCode": null,
+          "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+          "destinationAccountId": null,
+          "cardId": null,
+          "goalId": null,
+          "settlesAt": null,
+          "completedAt": "2026-11-08T05:30:00.000Z",
+          "createdAt": "2026-11-08T05:30:00.000Z"
+        }
+      }
+    ]
+  },
+  "GET /notifications": {
+    "items": [
+      {
+        "id": "64a616a6-b186-4884-96c0-033a3dc6513f",
+        "type": "LOGIN_ALERT",
+        "title": "New sign-in",
+        "body": "Your account was opened on iPhone 16 Pro. If this was not you, end the session now.",
+        "link": "novabank://sessions",
+        "isRead": false,
+        "createdAt": "2026-12-22T18:16:31.814Z"
+      },
+      {
+        "id": "79560c87-4884-4276-bb76-bd03d0602896",
+        "type": "SECURITY",
+        "title": "Welcome to NovaBank",
+        "body": "This is a simulated bank. No real money is involved.",
+        "link": null,
+        "isRead": false,
+        "createdAt": "2026-12-22T18:16:29.449Z"
+      }
+    ],
+    "nextCursor": null,
+    "unreadCount": 2
+  },
+  "GET /profile": {
+    "id": "1fba3c70-9876-49a9-abfc-8ed0bd693cc1",
+    "email": "aarav@demo.novabank.app",
+    "hasPin": true,
+    "memberSince": "2026-12-22T18:16:28.787Z",
+    "fullName": "Aarav Mehta",
+    "phone": null,
+    "city": "Bengaluru",
+    "theme": "system",
+    "language": "en",
+    "loginAlerts": true,
+    "transactionAlerts": true,
+    "reminderAlerts": true,
+    "hideBalances": false,
+    "aiInsightsEnabled": false
+  },
+  "GET /sessions": {
+    "items": [
+      {
+        "id": "ce63489a-10e4-4771-9a27-1079ff6a028e",
+        "deviceName": "iPhone 16 Pro",
+        "lastSeenAt": "2026-12-22T18:16:31.796Z",
+        "createdAt": "2026-12-22T18:16:31.796Z",
+        "isCurrent": true
+      }
+    ]
+  },
+  "POST /auth/register": {
+    "status": "OTP_REQUIRED",
+    "challenge": {
+      "challengeId": "6d93dbe2-0c0b-43fc-b747-358c3e40822c",
+      "expiresAt": "2026-12-22T18:21:32.298Z",
+      "demoCode": "123456"
+    }
+  },
+  "POST /auth/forgot-password": {
+    "challenge": {
+      "challengeId": "db005ae4-7d54-42ef-9259-43a9809be9c8",
+      "expiresAt": "2026-12-22T18:21:32.314Z",
+      "demoCode": "123456"
+    }
+  },
+  "POST /auth/step-up/challenge": {
+    "challenge": "<challenge>"
+  },
+  "POST /auth/step-up": {
+    "stepUpToken": "<stepUpToken>",
+    "expiresIn": 120
+  },
+  "POST /accounts": {
+    "id": "1c2a6504-9b7b-45c2-8ba8-bb74a2c4af86",
+    "type": "SAVINGS",
+    "nickname": "Rainy day",
+    "accountNumber": "NOVA1199702844",
+    "status": "ACTIVE",
+    "currency": "INR",
+    "availableMinor": 0,
+    "ledgerMinor": 0,
+    "dailyTransferLimitMinor": 20000000,
+    "createdAt": "2026-12-22T18:16:32.401Z"
+  },
+  "PATCH /accounts/:id": {
+    "id": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "type": "CURRENT",
+    "nickname": "Household",
+    "accountNumber": "NOVA1000000016",
+    "status": "ACTIVE",
+    "currency": "INR",
+    "availableMinor": 38000340,
+    "ledgerMinor": 38000340,
+    "dailyTransferLimitMinor": 20000000,
+    "createdAt": "2026-12-22T18:16:28.799Z"
+  },
+  "POST /transfers": {
+    "id": "77ce69c1-d8cb-4d70-a7e5-1beb6c3b2ee8",
+    "reference": "NB261222-JCRZ2JXCSR",
+    "type": "TRANSFER",
+    "status": "COMPLETED",
+    "category": "TRANSFERS",
+    "direction": "DEBIT",
+    "amountMinor": 25000,
+    "currency": "INR",
+    "description": "Transfer to Diya Sharma",
+    "remarks": "Lunch",
+    "counterpartyName": "Diya Sharma",
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": null,
+    "cardId": null,
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-22T18:16:32.496Z",
+    "createdAt": "2026-12-22T18:16:32.496Z"
+  },
+  "POST /beneficiaries": {
+    "id": "b0e7f8be-3722-4766-95a8-5ba7b993c407",
+    "name": "Diya Sharma",
+    "nickname": "Diya",
+    "accountNumber": "NOVA1000000032",
+    "createdAt": "2026-12-22T18:16:32.562Z"
+  },
+  "POST /money-requests": {
+    "id": "804a42da-067c-42b2-98b9-53080548fe32",
+    "status": "PENDING"
+  },
+  "POST /cards": {
+    "id": "e0931907-8896-48b4-a9f3-bc75c8853786",
+    "accountId": "7720bdaa-c50c-4cfe-936b-2601bfb93579",
+    "maskedNumber": "DEMO •••• •••• 3142",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "ACTIVE",
+    "perTransactionLimitMinor": 5000000,
+    "monthlyLimitMinor": 20000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:32.599Z"
+  },
+  "PATCH /cards/:id/freeze": {
+    "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "maskedNumber": "DEMO •••• •••• 2918",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "FROZEN",
+    "perTransactionLimitMinor": 5000000,
+    "monthlyLimitMinor": 20000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:28.828Z"
+  },
+  "PATCH /cards/:id/unfreeze": {
+    "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "maskedNumber": "DEMO •••• •••• 2918",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "ACTIVE",
+    "perTransactionLimitMinor": 5000000,
+    "monthlyLimitMinor": 20000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:28.828Z"
+  },
+  "PATCH /cards/:id/limits": {
+    "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "maskedNumber": "DEMO •••• •••• 2918",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "ACTIVE",
+    "perTransactionLimitMinor": 2500000,
+    "monthlyLimitMinor": 10000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:28.828Z"
+  },
+  "PATCH /cards/:id/controls": {
+    "id": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "maskedNumber": "DEMO •••• •••• 2918",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "ACTIVE",
+    "perTransactionLimitMinor": 2500000,
+    "monthlyLimitMinor": 10000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:28.828Z"
+  },
+  "POST /cards/:id/replace": {
+    "id": "d152903f-d9ed-415c-8481-85953cfff7e0",
+    "accountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "maskedNumber": "DEMO •••• •••• 8511",
+    "cardholderName": "AARAV MEHTA",
+    "expiryMonth": 12,
+    "expiryYear": 2030,
+    "status": "ACTIVE",
+    "perTransactionLimitMinor": 2500000,
+    "monthlyLimitMinor": 10000000,
+    "onlineEnabled": true,
+    "internationalEnabled": false,
+    "createdAt": "2026-12-22T18:16:32.656Z"
+  },
+  "POST /cards/:id/simulate-purchase": {
+    "id": "4f8138d0-4d6b-4d1f-b246-4d7362760b7f",
+    "reference": "NB261222-9BV9RZCMBA",
+    "type": "CARD_PURCHASE",
+    "status": "COMPLETED",
+    "category": "FOOD",
+    "direction": "DEBIT",
+    "amountMinor": 32000,
+    "currency": "INR",
+    "description": "Demo Coffee House",
+    "remarks": null,
+    "counterpartyName": "Demo Coffee House",
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": null,
+    "cardId": "d152903f-d9ed-415c-8481-85953cfff7e0",
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-22T18:16:32.730Z",
+    "createdAt": "2026-12-22T18:16:32.730Z"
+  },
+  "PUT /budgets/:category": {
+    "category": "FOOD",
+    "limitMinor": 1200000
+  },
+  "POST /goals": {
+    "id": "3d71b1cc-9359-4727-99bd-282962586d57",
+    "name": "Goa trip",
+    "kind": "VACATION",
+    "status": "ACTIVE",
+    "targetMinor": 5000000,
+    "savedMinor": 0,
+    "targetDate": "2027-12-01",
+    "suggestedMonthlyMinor": 416667,
+    "createdAt": "2026-12-22T18:16:32.775Z"
+  },
+  "PATCH /goals/:id": {
+    "id": "a521c436-b38d-4f19-b5bd-b298e581e8fa",
+    "name": "Goa vacation",
+    "kind": "VACATION",
+    "status": "ACTIVE",
+    "targetMinor": 6000000,
+    "savedMinor": 3000000,
+    "targetDate": "2027-05-15",
+    "suggestedMonthlyMinor": 600000,
+    "createdAt": "2026-12-22T18:16:28.870Z"
+  },
+  "POST /goals/:id/contribute": {
+    "goal": {
+      "id": "a521c436-b38d-4f19-b5bd-b298e581e8fa",
+      "name": "Goa vacation",
+      "kind": "VACATION",
+      "status": "ACTIVE",
+      "targetMinor": 6000000,
+      "savedMinor": 3100000,
+      "targetDate": "2027-05-15",
+      "suggestedMonthlyMinor": 580000,
+      "createdAt": "2026-12-22T18:16:28.870Z"
+    },
+    "justCompleted": false,
+    "transactionId": "eebfaca0-d857-4c3f-af8f-b9cee24d9116",
+    "reference": "NB261222-4GBPW7564F"
+  },
+  "POST /goals/:id/withdraw": {
+    "goal": {
+      "id": "a521c436-b38d-4f19-b5bd-b298e581e8fa",
+      "name": "Goa vacation",
+      "kind": "VACATION",
+      "status": "ACTIVE",
+      "targetMinor": 6000000,
+      "savedMinor": 3050000,
+      "targetDate": "2027-05-15",
+      "suggestedMonthlyMinor": 590000,
+      "createdAt": "2026-12-22T18:16:28.870Z"
+    },
+    "justCompleted": false,
+    "transactionId": "06b76ab4-a22c-4928-8d45-e096a36ff943",
+    "reference": "NB261222-K6MMLGGLXG"
+  },
+  "POST /insights/search": {
+    "interpretation": {
+      "category": "FOOD",
+      "direction": null,
+      "from": "2026-10-31T18:30:00.000Z",
+      "to": "2026-11-30T18:30:00.000Z",
+      "text": null,
+      "minMinor": 30000,
+      "maxMinor": null
+    },
+    "items": [
+      {
+        "id": "6ae984f0-6a1e-4181-8acf-c41859587a27",
+        "reference": "NB261222-H5Y8FBC8HQ",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "FOOD",
+        "direction": "DEBIT",
+        "amountMinor": 228950,
+        "currency": "INR",
+        "description": "Fresh Basket Groceries",
+        "remarks": null,
+        "counterpartyName": "Fresh Basket Groceries",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-11-18T05:30:00.000Z",
+        "createdAt": "2026-11-18T05:30:00.000Z"
+      },
+      {
+        "id": "0f831ca8-cd68-4da1-b05c-bc9599656f02",
+        "reference": "NB261222-DHNQFKFJCY",
+        "type": "CARD_PURCHASE",
+        "status": "COMPLETED",
+        "category": "FOOD",
+        "direction": "DEBIT",
+        "amountMinor": 140120,
+        "currency": "INR",
+        "description": "Spice Route Kitchen",
+        "remarks": null,
+        "counterpartyName": "Spice Route Kitchen",
+        "failureCode": null,
+        "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+        "destinationAccountId": null,
+        "cardId": "2495d6cb-50fe-4e6b-be0d-d749d24a7bb1",
+        "goalId": null,
+        "settlesAt": null,
+        "completedAt": "2026-11-12T05:30:00.000Z",
+        "createdAt": "2026-11-12T05:30:00.000Z"
+      }
+    ]
+  },
+  "POST /billers/saved": {
+    "id": "693611d9-0166-4cbf-8367-6e06a51bc875",
+    "nickname": "Home power",
+    "consumerNumber": "DEMO-778812",
+    "dueDay": 10,
+    "typicalAmountMinor": 180000,
+    "biller": {
+      "id": "1d27570e-3f62-4fe2-8a85-07b212136836",
+      "code": "DEMO_POWER",
+      "name": "Demo City Power",
+      "category": "ELECTRICITY"
+    },
+    "nextDueDate": "2027-01-10"
+  },
+  "POST /bill-payments": {
+    "id": "2b8fc90d-7ea0-42a6-93ab-f9cf959dfa26",
+    "reference": "NB261222-5LM4U68CYJ",
+    "type": "BILL_PAYMENT",
+    "status": "COMPLETED",
+    "category": "BILLS",
+    "direction": "DEBIT",
+    "amountMinor": 180000,
+    "currency": "INR",
+    "description": "Demo City Power",
+    "remarks": "Consumer DEMO-778812",
+    "counterpartyName": "Demo City Power",
+    "failureCode": null,
+    "sourceAccountId": "6f56d07a-7fca-414c-ad23-31e7b1baa782",
+    "destinationAccountId": null,
+    "cardId": null,
+    "goalId": null,
+    "settlesAt": null,
+    "completedAt": "2026-12-22T18:16:33.076Z",
+    "createdAt": "2026-12-22T18:16:33.076Z"
+  },
+  "POST /notifications/read-all": {
+    "updated": 7
+  },
+  "PATCH /notifications/:id/read": {
+    "id": "64a616a6-b186-4884-96c0-033a3dc6513f",
+    "type": "LOGIN_ALERT",
+    "title": "New sign-in",
+    "body": "Your account was opened on iPhone 16 Pro. If this was not you, end the session now.",
+    "link": "novabank://sessions",
+    "isRead": true,
+    "createdAt": "2026-12-22T18:16:31.814Z"
+  },
+  "PATCH /profile": {
+    "id": "1fba3c70-9876-49a9-abfc-8ed0bd693cc1",
+    "email": "aarav@demo.novabank.app",
+    "hasPin": true,
+    "memberSince": "2026-12-22T18:16:28.787Z",
+    "fullName": "Aarav Mehta",
+    "phone": null,
+    "city": "Bengaluru",
+    "theme": "dark",
+    "language": "en",
+    "loginAlerts": true,
+    "transactionAlerts": true,
+    "reminderAlerts": true,
+    "hideBalances": false,
+    "aiInsightsEnabled": false
+  },
+  "POST /sessions/revoke-others": {
+    "revoked": 0
+  },
+  "POST /auth/refresh": {
+    "accessToken": "<accessToken>",
+    "refreshToken": "<refreshToken>",
+    "expiresIn": 900,
+    "sessionId": "ce63489a-10e4-4771-9a27-1079ff6a028e"
+  }
+}

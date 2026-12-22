@@ -1,0 +1,4815 @@
+{
+  "info": {
+    "name": "NovaBank API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Sign in, verify the OTP, then call Step-up before any money request (each step-up token works once)."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "challengeId",
+      "value": ""
+    },
+    {
+      "key": "otp",
+      "value": ""
+    },
+    {
+      "key": "stepUpToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Liveness: the process is running",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liveness: the process is running",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "health"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Liveness: the process is running",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"uptimeSeconds\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Readiness: PostgreSQL and Redis respond",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health",
+                "ready"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Readiness: PostgreSQL and Redis respond",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/health/ready",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "health",
+                    "ready"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Readiness: PostgreSQL and Redis respond",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ready\",\n  \"database\": \"up\",\n  \"redis\": \"up\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Create a user and send a demo OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Create a user and send a demo OTP",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"DemoPass2026\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Create a user and send a demo OTP",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"DemoPass2026\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"6d93dbe2-0c0b-43fc-b747-358c3e40822c\",\n    \"expiresAt\": \"2026-12-22T18:21:32.298Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sign in. New devices get an OTP challenge first",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Sign in. New devices get an OTP challenge first",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@demo.novabank.app\",\n  \"password\": \"DemoPass2026\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Sign in. New devices get an OTP challenge first",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"aarav@demo.novabank.app\",\n  \"password\": \"DemoPass2026\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"OTP_REQUIRED\",\n  \"challenge\": {\n    \"challengeId\": \"59fe8b36-2666-426d-a585-9e0d423d0924\",\n    \"expiresAt\": \"2026-12-22T18:21:31.756Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Complete registration or a new-device sign-in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/verify-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "verify-otp"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Complete registration or a new-device sign-in",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{otp}}\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/verify-otp",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "verify-otp"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Complete registration or a new-device sign-in",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{otp}}\",\n  \"device\": {\n    \"deviceId\": \"demo-iphone\",\n    \"deviceName\": \"iPhone 16 Pro\"\n  }\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"AUTHENTICATED\",\n  \"tokens\": {\n    \"accessToken\": \"<accessToken>\",\n    \"refreshToken\": \"<refreshToken>\",\n    \"expiresIn\": 900,\n    \"sessionId\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\"\n  },\n  \"user\": {\n    \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n    \"email\": \"aarav@demo.novabank.app\",\n    \"fullName\": \"Aarav Mehta\",\n    \"hasPin\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rotate the refresh token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Rotate the refresh token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/refresh",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "refresh"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Rotate the refresh token",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<accessToken>\",\n  \"refreshToken\": \"<refreshToken>\",\n  \"expiresIn\": 900,\n  \"sessionId\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "End this session on the server",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "End this session on the server"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Start a password reset. The answer never reveals whether the email exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "forgot-password"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Start a password reset. The answer never reveals whether the email exists",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@demo.novabank.app\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "forgot-password"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Start a password reset. The answer never reveals whether the email exists",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"aarav@demo.novabank.app\"\n}"
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"challenge\": {\n    \"challengeId\": \"db005ae4-7d54-42ef-9259-43a9809be9c8\",\n    \"expiresAt\": \"2026-12-22T18:21:32.314Z\",\n    \"demoCode\": \"123456\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Set a new password and end all sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/reset-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "reset-password"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Set a new password and end all sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{otp}}\",\n  \"newPassword\": \"NewDemoPass2026\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Enrol the Secure Enclave public key for biometric confirmation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/device-key",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "device-key"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Enrol the Secure Enclave public key for biometric confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicKey\": \"<base64 x963 P-256 public key>\",\n  \"pin\": \"246810\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Remove biometric confirmation from this device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/device-key",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "device-key"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Remove biometric confirmation from this device"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get a one-minute nonce to sign with the device key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/step-up/challenge",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "step-up",
+                "challenge"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Get a one-minute nonce to sign with the device key"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/step-up/challenge",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "step-up",
+                    "challenge"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Get a one-minute nonce to sign with the device key"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"challenge\": \"<challenge>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Exchange a PIN or device signature for a single-use step-up token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/step-up",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "step-up"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Exchange a PIN or device signature for a single-use step-up token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"PIN\",\n  \"pin\": \"246810\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) return;",
+                  "const r = pm.response.json();",
+                  "const t = r.tokens || r;",
+                  "if (t.accessToken) { pm.collectionVariables.set('accessToken', t.accessToken); pm.collectionVariables.set('refreshToken', t.refreshToken); }",
+                  "if (r.challenge) { pm.collectionVariables.set('challengeId', r.challenge.challengeId); pm.collectionVariables.set('otp', r.challenge.demoCode); }",
+                  "if (r.stepUpToken) { pm.collectionVariables.set('stepUpToken', r.stepUpToken); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/step-up",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "step-up"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Exchange a PIN or device signature for a single-use step-up token",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"method\": \"PIN\",\n  \"pin\": \"246810\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"stepUpToken\": \"<stepUpToken>\",\n  \"expiresIn\": 120\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Balances, card, recent activity and month totals in one call",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "dashboard"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Balances, card, recent activity and month totals in one call"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "dashboard"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Balances, card, recent activity and month totals in one call"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"fullName\": \"Aarav Mehta\",\n  \"totalAvailableMinor\": 59000340,\n  \"savingsMinor\": 21000000,\n  \"currentMinor\": 38000340,\n  \"accounts\": [\n    {\n      \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n    },\n    {\n      \"id\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.806Z\"\n    }\n  ],\n  \"card\": {\n    \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n    \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n    \"maskedNumber\": \"DEMO •••• •••• 2918\",\n    \"cardholderName\": \"AARAV MEHTA\",\n    \"expiryMonth\": 12,\n    \"expiryYear\": 2030,\n    \"status\": \"ACTIVE\",\n    \"perTransactionLimitMinor\": 5000000,\n    \"monthlyLimitMinor\": 20000000,\n    \"onlineEnabled\": true,\n    \"internationalEnabled\": false,\n    \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n  },\n  \"recentTransactions\": [\n    {\n      \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n      \"reference\": \"NB261222-4BYT8T598M\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"5d435ce2-58b4-4e8b-9696-da699bd5b514\",\n      \"reference\": \"NB261222-VB9Y7SR7MS\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"incomeMinor\": 9500000,\n  \"expensesMinor\": 1654030,\n  \"topCategories\": [\n    {\n      \"category\": \"FOOD\",\n      \"amountMinor\": 684720,\n      \"transactionCount\": 4,\n      \"percentage\": 41,\n      \"previousMinor\": 739580\n    },\n    {\n      \"category\": \"SHOPPING\",\n      \"amountMinor\": 388389,\n      \"transactionCount\": 1,\n      \"percentage\": 23,\n      \"previousMinor\": 962683\n    }\n  ],\n  \"unreadCount\": 2,\n  \"asOf\": \"2026-12-22T18:16:31.981Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "List open accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "List open accounts"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "List open accounts"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"type\": \"CURRENT\",\n      \"nickname\": \"Everyday\",\n      \"accountNumber\": \"NOVA1000000016\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 38000340,\n      \"ledgerMinor\": 38000340,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n    },\n    {\n      \"id\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n      \"type\": \"SAVINGS\",\n      \"nickname\": \"Savings\",\n      \"accountNumber\": \"NOVA1000000024\",\n      \"status\": \"ACTIVE\",\n      \"currency\": \"INR\",\n      \"availableMinor\": 21000000,\n      \"ledgerMinor\": 21000000,\n      \"dailyTransferLimitMinor\": 20000000,\n      \"createdAt\": \"2026-12-22T18:16:28.806Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Open a simulated savings or current account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Open a simulated savings or current account",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"SAVINGS\",\n  \"nickname\": \"Rainy day\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Open a simulated savings or current account",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"SAVINGS\",\n  \"nickname\": \"Rainy day\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"1c2a6504-9b7b-45c2-8ba8-bb74a2c4af86\",\n  \"type\": \"SAVINGS\",\n  \"nickname\": \"Rainy day\",\n  \"accountNumber\": \"NOVA1199702844\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 0,\n  \"ledgerMinor\": 0,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:32.401Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Validate an account number and show a masked holder name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts/lookup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "lookup"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "accountNumber",
+                  "value": "",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Validate an account number and show a masked holder name"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts/lookup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    "lookup"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "accountNumber",
+                      "value": "",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "description": "Validate an account number and show a masked holder name"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountNumber\": \"NOVA1000000032\",\n  \"name\": \"Diya S.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Account details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Account details"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Account details"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Everyday\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rename, freeze, unfreeze or close an account, or change its daily limit",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Rename, freeze, unfreeze or close an account, or change its daily limit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Household\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Rename, freeze, unfreeze or close an account, or change its daily limit",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nickname\": \"Household\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"type\": \"CURRENT\",\n  \"nickname\": \"Household\",\n  \"accountNumber\": \"NOVA1000000016\",\n  \"status\": \"ACTIVE\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"dailyTransferLimitMinor\": 20000000,\n  \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Available, ledger and held balances",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts/:id/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                ":id",
+                "balance"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Available, ledger and held balances"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts/:id/balance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    ":id",
+                    "balance"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Available, ledger and held balances"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"currency\": \"INR\",\n  \"availableMinor\": 38000340,\n  \"ledgerMinor\": 38000340,\n  \"heldMinor\": 0,\n  \"asOf\": \"2026-12-22T18:16:32.009Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Statement for a month or date range, as JSON or PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/accounts/:id/statement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                ":id",
+                "statement"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Statement for a month or date range, as JSON or PDF"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/accounts/:id/statement",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "accounts",
+                    ":id",
+                    "statement"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "month",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "from",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "format",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Statement for a month or date range, as JSON or PDF"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"account\": {\n    \"id\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n    \"type\": \"CURRENT\",\n    \"nickname\": \"Everyday\",\n    \"accountNumber\": \"NOVA1000000016\",\n    \"status\": \"ACTIVE\",\n    \"currency\": \"INR\",\n    \"availableMinor\": 38000340,\n    \"ledgerMinor\": 38000340,\n    \"dailyTransferLimitMinor\": 20000000,\n    \"createdAt\": \"2026-12-22T18:16:28.799Z\"\n  },\n  \"from\": \"2026-11-30T18:30:00.000Z\",\n  \"to\": \"2026-12-31T18:30:00.000Z\",\n  \"openingMinor\": 32154370,\n  \"closingMinor\": 38000340,\n  \"totalCreditsMinor\": 9500000,\n  \"totalDebitsMinor\": 3654030,\n  \"lines\": [\n    {\n      \"transactionId\": \"92024a9b-f53d-45e6-a817-88482b60528a\",\n      \"date\": \"2026-12-01T05:30:00.000Z\",\n      \"reference\": \"NB261222-7ETUJD3628\",\n      \"description\": \"From Demo Employer Pvt Ltd\",\n      \"direction\": \"CREDIT\",\n      \"amountMinor\": 9500000,\n      \"balanceMinor\": 41654370\n    },\n    {\n      \"transactionId\": \"c434cbdb-86ee-4e3a-a00c-7dedb4b5ec09\",\n      \"date\": \"2026-12-02T05:30:00.000Z\",\n      \"reference\": \"NB261222-VJA34YEJ9K\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 256500,\n      \"balanceMinor\": 41397870\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transfers",
+      "item": [
+        {
+          "name": "Move money to an own account, a beneficiary or an account number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "X-Step-Up-Token",
+                "value": "{{stepUpToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/transfers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transfers"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Move money to an own account, a beneficiary or an account number",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceAccountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"destination\": {\n    \"kind\": \"BENEFICIARY\",\n    \"beneficiaryId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n  },\n  \"amountMinor\": 25000,\n  \"remarks\": \"Lunch\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  },
+                  {
+                    "key": "X-Step-Up-Token",
+                    "value": "{{stepUpToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/transfers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "transfers"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Move money to an own account, a beneficiary or an account number",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceAccountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"destination\": {\n    \"kind\": \"BENEFICIARY\",\n    \"beneficiaryId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n  },\n  \"amountMinor\": 25000,\n  \"remarks\": \"Lunch\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"77ce69c1-d8cb-4d70-a7e5-1beb6c3b2ee8\",\n  \"reference\": \"NB261222-JCRZ2JXCSR\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 25000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Diya Sharma\",\n  \"remarks\": \"Lunch\",\n  \"counterpartyName\": \"Diya Sharma\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:32.496Z\",\n  \"createdAt\": \"2026-12-22T18:16:32.496Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Transfer status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/transfers/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transfers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Transfer status"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/transfers/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "transfers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Transfer status"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ce06f48e-7f79-443f-b58d-47eb8bd56230\",\n  \"reference\": \"NB261222-B3TU7U4UFV\",\n  \"type\": \"TRANSFER\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"TRANSFERS\",\n  \"direction\": \"INTERNAL\",\n  \"amountMinor\": 1000000,\n  \"currency\": \"INR\",\n  \"description\": \"Transfer to Savings\",\n  \"remarks\": null,\n  \"counterpartyName\": null,\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": \"85f22279-4a2b-4af5-81a0-c81a64c052d3\",\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-06T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-06T05:30:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List beneficiaries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "beneficiaries"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "List beneficiaries"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/beneficiaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "beneficiaries"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "List beneficiaries"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"232a4841-45f4-4033-8de2-4b6bf79f994d\",\n      \"name\": \"Diya Sharma\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000032\",\n      \"createdAt\": \"2026-12-22T18:16:30.368Z\"\n    },\n    {\n      \"id\": \"f73b7f3d-657f-4edd-8451-08febe7aa22d\",\n      \"name\": \"Kabir Nair\",\n      \"nickname\": null,\n      \"accountNumber\": \"NOVA1000000057\",\n      \"createdAt\": \"2026-12-22T18:16:30.370Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add a beneficiary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "beneficiaries"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Add a beneficiary",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"NOVA1000000032\",\n  \"nickname\": \"Diya\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/beneficiaries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "beneficiaries"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Add a beneficiary",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"accountNumber\": \"NOVA1000000032\",\n  \"nickname\": \"Diya\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"b0e7f8be-3722-4766-95a8-5ba7b993c407\",\n  \"name\": \"Diya Sharma\",\n  \"nickname\": \"Diya\",\n  \"accountNumber\": \"NOVA1000000032\",\n  \"createdAt\": \"2026-12-22T18:16:32.562Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove a beneficiary",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/beneficiaries/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "beneficiaries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Remove a beneficiary"
+          },
+          "response": []
+        },
+        {
+          "name": "Money requests sent and received",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/money-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "money-requests"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Money requests sent and received"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/money-requests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "money-requests"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Money requests sent and received"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ask another customer for money",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/money-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "money-requests"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Ask another customer for money",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payerAccountNumber\": \"NOVA1000000032\",\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 50000,\n  \"note\": \"Movie tickets\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/money-requests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "money-requests"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Ask another customer for money",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"payerAccountNumber\": \"NOVA1000000032\",\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 50000,\n  \"note\": \"Movie tickets\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"804a42da-067c-42b2-98b9-53080548fe32\",\n  \"status\": \"PENDING\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Decline a request. To accept it, pay it with POST /transfers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/money-requests/:id/decline",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "money-requests",
+                ":id",
+                "decline"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Decline a request. To accept it, pay it with POST /transfers"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Cursor-paginated history with filters and search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "accountId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cardId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "goalId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Cursor-paginated history with filters and search"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/transactions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "transactions"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "accountId",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cardId",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "goalId",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "from",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Cursor-paginated history with filters and search"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n      \"reference\": \"NB261222-4BYT8T598M\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"ENTERTAINMENT\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 99900,\n      \"currency\": \"INR\",\n      \"description\": \"Galaxy Cinemas\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Galaxy Cinemas\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"5d435ce2-58b4-4e8b-9696-da699bd5b514\",\n      \"reference\": \"NB261222-VB9Y7SR7MS\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 245820,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-12-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-12-18T05:30:00.000Z\"\n    }\n  ],\n  \"nextCursor\": \"6ae984f0-6a1e-4181-8acf-c41859587a27\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Transaction details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/transactions/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Transaction details"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/transactions/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "transactions",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Transaction details"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n  \"reference\": \"NB261222-4BYT8T598M\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Receipt as JSON or PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/transactions/:id/receipt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                ":id",
+                "receipt"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Receipt as JSON or PDF"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/transactions/:id/receipt",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "transactions",
+                    ":id",
+                    "receipt"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Receipt as JSON or PDF"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ec4f25ff-09eb-4e93-aec0-7a33de1633d1\",\n  \"reference\": \"NB261222-4BYT8T598M\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"ENTERTAINMENT\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 99900,\n  \"currency\": \"INR\",\n  \"description\": \"Galaxy Cinemas\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Galaxy Cinemas\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-21T05:30:00.000Z\",\n  \"createdAt\": \"2026-12-21T05:30:00.000Z\",\n  \"disclaimer\": \"Simulated receipt. No real money was moved.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cards",
+      "item": [
+        {
+          "name": "List current virtual cards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "List current virtual cards"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "List current virtual cards"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"maskedNumber\": \"DEMO •••• •••• 2918\",\n      \"cardholderName\": \"AARAV MEHTA\",\n      \"expiryMonth\": 12,\n      \"expiryYear\": 2030,\n      \"status\": \"ACTIVE\",\n      \"perTransactionLimitMinor\": 5000000,\n      \"monthlyLimitMinor\": 20000000,\n      \"onlineEnabled\": true,\n      \"internationalEnabled\": false,\n      \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a fictional virtual card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Create a fictional virtual card",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Create a fictional virtual card",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"e0931907-8896-48b4-a9f3-bc75c8853786\",\n  \"accountId\": \"7720bdaa-c50c-4cfe-936b-2601bfb93579\",\n  \"maskedNumber\": \"DEMO •••• •••• 3142\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:32.599Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Freeze a card",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/freeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "freeze"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Freeze a card"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/freeze",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "freeze"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Freeze a card"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"FROZEN\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Unfreeze a card",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/unfreeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "unfreeze"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Unfreeze a card"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/unfreeze",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "unfreeze"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Unfreeze a card"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 5000000,\n  \"monthlyLimitMinor\": 20000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Set per-transaction and monthly limits",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/limits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "limits"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Set per-transaction and monthly limits",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/limits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "limits"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Set per-transaction and monthly limits",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Turn online and international payments on or off",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/controls",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "controls"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Turn online and international payments on or off",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/controls",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "controls"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Turn online and international payments on or off",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 2918\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:28.828Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Replace a card",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/replace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "replace"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Replace a card"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/replace",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "replace"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Replace a card"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"d152903f-d9ed-415c-8481-85953cfff7e0\",\n  \"accountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"maskedNumber\": \"DEMO •••• •••• 8511\",\n  \"cardholderName\": \"AARAV MEHTA\",\n  \"expiryMonth\": 12,\n  \"expiryYear\": 2030,\n  \"status\": \"ACTIVE\",\n  \"perTransactionLimitMinor\": 2500000,\n  \"monthlyLimitMinor\": 10000000,\n  \"onlineEnabled\": true,\n  \"internationalEnabled\": false,\n  \"createdAt\": \"2026-12-22T18:16:32.656Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Simulate a card payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "X-Step-Up-Token",
+                "value": "{{stepUpToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cards/:id/simulate-purchase",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cards",
+                ":id",
+                "simulate-purchase"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Simulate a card payment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"merchant\": \"Demo Coffee House\",\n  \"amountMinor\": 32000,\n  \"category\": \"FOOD\",\n  \"channel\": \"IN_STORE\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  },
+                  {
+                    "key": "X-Step-Up-Token",
+                    "value": "{{stepUpToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cards/:id/simulate-purchase",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cards",
+                    ":id",
+                    "simulate-purchase"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Simulate a card payment",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"merchant\": \"Demo Coffee House\",\n  \"amountMinor\": 32000,\n  \"category\": \"FOOD\",\n  \"channel\": \"IN_STORE\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"4f8138d0-4d6b-4d1f-b246-4d7362760b7f\",\n  \"reference\": \"NB261222-9BV9RZCMBA\",\n  \"type\": \"CARD_PURCHASE\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"FOOD\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 32000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo Coffee House\",\n  \"remarks\": null,\n  \"counterpartyName\": \"Demo Coffee House\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": \"d152903f-d9ed-415c-8481-85953cfff7e0\",\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:32.730Z\",\n  \"createdAt\": \"2026-12-22T18:16:32.730Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Income, spending, categories, weeks and budgets for one month",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analytics/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analytics",
+                "overview"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Income, spending, categories, weeks and budgets for one month"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/analytics/overview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "analytics",
+                    "overview"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "month",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Income, spending, categories, weeks and budgets for one month"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"month\": \"2026-12\",\n  \"incomeMinor\": 9500000,\n  \"expensesMinor\": 1654030,\n  \"savingsPercentage\": 83,\n  \"previousExpensesMinor\": 2504546,\n  \"highestCategory\": \"FOOD\",\n  \"categories\": [\n    {\n      \"category\": \"FOOD\",\n      \"amountMinor\": 684720,\n      \"transactionCount\": 4,\n      \"percentage\": 41,\n      \"previousMinor\": 739580\n    },\n    {\n      \"category\": \"SHOPPING\",\n      \"amountMinor\": 388389,\n      \"transactionCount\": 1,\n      \"percentage\": 23,\n      \"previousMinor\": 962683\n    }\n  ],\n  \"weekly\": [\n    {\n      \"week\": 1,\n      \"amountMinor\": 432501\n    },\n    {\n      \"week\": 2,\n      \"amountMinor\": 813889\n    }\n  ],\n  \"budgets\": [\n    {\n      \"category\": \"SHOPPING\",\n      \"limitMinor\": 900000,\n      \"spentMinor\": 388389,\n      \"percentage\": 43\n    },\n    {\n      \"category\": \"FOOD\",\n      \"limitMinor\": 800000,\n      \"spentMinor\": 684720,\n      \"percentage\": 86\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Income and expenses for the last 2 to 12 months",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analytics/trend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analytics",
+                "trend"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "months",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Income and expenses for the last 2 to 12 months"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/analytics/trend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "analytics",
+                    "trend"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "months",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Income and expenses for the last 2 to 12 months"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"month\": \"2026-07\",\n      \"incomeMinor\": 9500000,\n      \"expensesMinor\": 2096598\n    },\n    {\n      \"month\": \"2026-08\",\n      \"incomeMinor\": 9500000,\n      \"expensesMinor\": 2244542\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "item": [
+        {
+          "name": "Create or change the monthly budget of a category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/budgets/:category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "budgets",
+                ":category"
+              ],
+              "variable": [
+                {
+                  "key": "category",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Create or change the monthly budget of a category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limitMinor\": 1200000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/budgets/:category",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "budgets",
+                    ":category"
+                  ],
+                  "variable": [
+                    {
+                      "key": "category",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Create or change the monthly budget of a category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"limitMinor\": 1200000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"category\": \"FOOD\",\n  \"limitMinor\": 1200000\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove a budget",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/budgets/:category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "budgets",
+                ":category"
+              ],
+              "variable": [
+                {
+                  "key": "category",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Remove a budget"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Savings goals",
+      "item": [
+        {
+          "name": "List savings goals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "List savings goals"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "List savings goals"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n      \"name\": \"Goa vacation\",\n      \"kind\": \"VACATION\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 6000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-05-15\",\n      \"suggestedMonthlyMinor\": 600000,\n      \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n    },\n    {\n      \"id\": \"ac172e68-3140-49e8-8b3a-69b02695f8a0\",\n      \"name\": \"Emergency fund\",\n      \"kind\": \"EMERGENCY_FUND\",\n      \"status\": \"ACTIVE\",\n      \"targetMinor\": 30000000,\n      \"savedMinor\": 3000000,\n      \"targetDate\": \"2027-12-01\",\n      \"suggestedMonthlyMinor\": 2250000,\n      \"createdAt\": \"2026-12-22T18:16:28.858Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a savings goal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Create a savings goal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Goa trip\",\n  \"kind\": \"VACATION\",\n  \"targetMinor\": 5000000,\n  \"targetDate\": \"2027-12-01\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Create a savings goal",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Goa trip\",\n  \"kind\": \"VACATION\",\n  \"targetMinor\": 5000000,\n  \"targetDate\": \"2027-12-01\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"3d71b1cc-9359-4727-99bd-282962586d57\",\n  \"name\": \"Goa trip\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 5000000,\n  \"savedMinor\": 0,\n  \"targetDate\": \"2027-12-01\",\n  \"suggestedMonthlyMinor\": 416667,\n  \"createdAt\": \"2026-12-22T18:16:32.775Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Goal details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Goal details"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Goal details"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit a goal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Edit a goal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetMinor\": 6000000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Edit a goal",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"targetMinor\": 6000000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n  \"name\": \"Goa vacation\",\n  \"kind\": \"VACATION\",\n  \"status\": \"ACTIVE\",\n  \"targetMinor\": 6000000,\n  \"savedMinor\": 3000000,\n  \"targetDate\": \"2027-05-15\",\n  \"suggestedMonthlyMinor\": 600000,\n  \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete an empty goal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Delete an empty goal"
+          },
+          "response": []
+        },
+        {
+          "name": "Move money from an account into a goal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "X-Step-Up-Token",
+                "value": "{{stepUpToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals/:id/contribute",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals",
+                ":id",
+                "contribute"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Move money from an account into a goal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 100000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  },
+                  {
+                    "key": "X-Step-Up-Token",
+                    "value": "{{stepUpToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals/:id/contribute",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals",
+                    ":id",
+                    "contribute"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Move money from an account into a goal",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 100000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"goal\": {\n    \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3100000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 580000,\n    \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"eebfaca0-d857-4c3f-af8f-b9cee24d9116\",\n  \"reference\": \"NB261222-4GBPW7564F\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Move money from a goal back to an account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "X-Step-Up-Token",
+                "value": "{{stepUpToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/goals/:id/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "goals",
+                ":id",
+                "withdraw"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Move money from a goal back to an account",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 50000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  },
+                  {
+                    "key": "X-Step-Up-Token",
+                    "value": "{{stepUpToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goals/:id/withdraw",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goals",
+                    ":id",
+                    "withdraw"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Move money from a goal back to an account",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 50000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"goal\": {\n    \"id\": \"a521c436-b38d-4f19-b5bd-b298e581e8fa\",\n    \"name\": \"Goa vacation\",\n    \"kind\": \"VACATION\",\n    \"status\": \"ACTIVE\",\n    \"targetMinor\": 6000000,\n    \"savedMinor\": 3050000,\n    \"targetDate\": \"2027-05-15\",\n    \"suggestedMonthlyMinor\": 590000,\n    \"createdAt\": \"2026-12-22T18:16:28.870Z\"\n  },\n  \"justCompleted\": false,\n  \"transactionId\": \"06b76ab4-a22c-4928-8d45-e096a36ff943\",\n  \"reference\": \"NB261222-K6MMLGGLXG\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Insights",
+      "item": [
+        {
+          "name": "Spending insights. Local rules, plus an AI summary if configured and opted in",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/insights",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "insights"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Spending insights. Local rules, plus an AI summary if configured and opted in"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/insights",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "insights"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Spending insights. Local rules, plus an AI summary if configured and opted in"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"source\": \"LOCAL\",\n  \"narrative\": null,\n  \"insights\": [\n    {\n      \"kind\": \"SUMMARY\",\n      \"title\": \"INR 16,540.30 spent this month\",\n      \"category\": null,\n      \"detail\": \"That is 34% less than all of last month.\"\n    },\n    {\n      \"kind\": \"PATTERN\",\n      \"title\": \"Food is your biggest category\",\n      \"category\": \"FOOD\",\n      \"detail\": \"INR 6,847.20 across 4 payments, 41% of your spending.\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Natural-language transaction search, parsed locally",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/insights/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "insights",
+                "search"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Natural-language transaction search, parsed locally",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"food over 300 last month\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/insights/search",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "insights",
+                    "search"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Natural-language transaction search, parsed locally",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"food over 300 last month\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"interpretation\": {\n    \"category\": \"FOOD\",\n    \"direction\": null,\n    \"from\": \"2026-10-31T18:30:00.000Z\",\n    \"to\": \"2026-11-30T18:30:00.000Z\",\n    \"text\": null,\n    \"minMinor\": 30000,\n    \"maxMinor\": null\n  },\n  \"items\": [\n    {\n      \"id\": \"6ae984f0-6a1e-4181-8acf-c41859587a27\",\n      \"reference\": \"NB261222-H5Y8FBC8HQ\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 228950,\n      \"currency\": \"INR\",\n      \"description\": \"Fresh Basket Groceries\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Fresh Basket Groceries\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-18T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-18T05:30:00.000Z\"\n    },\n    {\n      \"id\": \"0f831ca8-cd68-4da1-b05c-bc9599656f02\",\n      \"reference\": \"NB261222-DHNQFKFJCY\",\n      \"type\": \"CARD_PURCHASE\",\n      \"status\": \"COMPLETED\",\n      \"category\": \"FOOD\",\n      \"direction\": \"DEBIT\",\n      \"amountMinor\": 140120,\n      \"currency\": \"INR\",\n      \"description\": \"Spice Route Kitchen\",\n      \"remarks\": null,\n      \"counterpartyName\": \"Spice Route Kitchen\",\n      \"failureCode\": null,\n      \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n      \"destinationAccountId\": null,\n      \"cardId\": \"2495d6cb-50fe-4e6b-be0d-d749d24a7bb1\",\n      \"goalId\": null,\n      \"settlesAt\": null,\n      \"completedAt\": \"2026-11-12T05:30:00.000Z\",\n      \"createdAt\": \"2026-11-12T05:30:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bill payments",
+      "item": [
+        {
+          "name": "Simulated biller catalogue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/billers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billers"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Simulated biller catalogue"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/billers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billers"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Simulated biller catalogue"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n      \"code\": \"DEMO_POWER\",\n      \"name\": \"Demo City Power\",\n      \"category\": \"ELECTRICITY\"\n    },\n    {\n      \"id\": \"02d4fae0-27d3-410f-ada0-de941113553c\",\n      \"code\": \"DEMO_CARD\",\n      \"name\": \"Demo Credit Card\",\n      \"category\": \"CREDIT_CARD\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Saved billers with their next due date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/billers/saved",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billers",
+                "saved"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Saved billers with their next due date"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/billers/saved",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billers",
+                    "saved"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Saved billers with their next due date"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"3af82d09-14f0-4c30-8e43-916019b87cec\",\n      \"nickname\": \"Home electricity\",\n      \"consumerNumber\": \"DEMO-770812\",\n      \"dueDay\": 10,\n      \"typicalAmountMinor\": 185000,\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"nextDueDate\": \"2027-01-10\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Save a biller, optionally with a due day for reminders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/billers/saved",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billers",
+                "saved"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Save a biller, optionally with a due day for reminders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"billerId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"nickname\": \"Home electricity\",\n  \"dueDay\": 10,\n  \"typicalAmountMinor\": 180000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/billers/saved",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billers",
+                    "saved"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Save a biller, optionally with a due day for reminders",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"billerId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"nickname\": \"Home electricity\",\n  \"dueDay\": 10,\n  \"typicalAmountMinor\": 180000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"693611d9-0166-4cbf-8367-6e06a51bc875\",\n  \"nickname\": \"Home power\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"dueDay\": 10,\n  \"typicalAmountMinor\": 180000,\n  \"biller\": {\n    \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n    \"code\": \"DEMO_POWER\",\n    \"name\": \"Demo City Power\",\n    \"category\": \"ELECTRICITY\"\n  },\n  \"nextDueDate\": \"2027-01-10\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove a saved biller",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/billers/saved/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billers",
+                "saved",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Remove a saved biller"
+          },
+          "response": []
+        },
+        {
+          "name": "Pay a simulated bill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "X-Step-Up-Token",
+                "value": "{{stepUpToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bill-payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bill-payments"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Pay a simulated bill",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"billerId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 180000\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "Created",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  },
+                  {
+                    "key": "X-Step-Up-Token",
+                    "value": "{{stepUpToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/bill-payments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bill-payments"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Pay a simulated bill",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"billerId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"consumerNumber\": \"DEMO-778812\",\n  \"accountId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"amountMinor\": 180000\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"2b8fc90d-7ea0-42a6-93ab-f9cf959dfa26\",\n  \"reference\": \"NB261222-5LM4U68CYJ\",\n  \"type\": \"BILL_PAYMENT\",\n  \"status\": \"COMPLETED\",\n  \"category\": \"BILLS\",\n  \"direction\": \"DEBIT\",\n  \"amountMinor\": 180000,\n  \"currency\": \"INR\",\n  \"description\": \"Demo City Power\",\n  \"remarks\": \"Consumer DEMO-778812\",\n  \"counterpartyName\": \"Demo City Power\",\n  \"failureCode\": null,\n  \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n  \"destinationAccountId\": null,\n  \"cardId\": null,\n  \"goalId\": null,\n  \"settlesAt\": null,\n  \"completedAt\": \"2026-12-22T18:16:33.076Z\",\n  \"createdAt\": \"2026-12-22T18:16:33.076Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "The last 50 bill payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bill-payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bill-payments"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "The last 50 bill payments"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/bill-payments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bill-payments"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "The last 50 bill payments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"8e8b2511-47c8-4bb4-9f6c-78500c129329\",\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"0869f61b-b219-4946-a78c-eda4577f0718\",\n        \"reference\": \"NB261222-7EM4AX94ER\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 206500,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-12-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-12-08T05:30:00.000Z\"\n      }\n    },\n    {\n      \"id\": \"70980d36-2f22-4c44-b347-0c1b91a300f1\",\n      \"biller\": {\n        \"id\": \"1d27570e-3f62-4fe2-8a85-07b212136836\",\n        \"code\": \"DEMO_POWER\",\n        \"name\": \"Demo City Power\",\n        \"category\": \"ELECTRICITY\"\n      },\n      \"consumerNumber\": \"DEMO-770812\",\n      \"transaction\": {\n        \"id\": \"2e633a4f-7528-4f3a-8414-dee7ed66b228\",\n        \"reference\": \"NB261222-3U7PVPUKC2\",\n        \"type\": \"BILL_PAYMENT\",\n        \"status\": \"COMPLETED\",\n        \"category\": \"BILLS\",\n        \"direction\": \"DEBIT\",\n        \"amountMinor\": 199200,\n        \"currency\": \"INR\",\n        \"description\": \"Demo City Power\",\n        \"remarks\": \"Consumer DEMO-770812\",\n        \"counterpartyName\": \"Demo City Power\",\n        \"failureCode\": null,\n        \"sourceAccountId\": \"6f56d07a-7fca-414c-ad23-31e7b1baa782\",\n        \"destinationAccountId\": null,\n        \"cardId\": null,\n        \"goalId\": null,\n        \"settlesAt\": null,\n        \"completedAt\": \"2026-11-08T05:30:00.000Z\",\n        \"createdAt\": \"2026-11-08T05:30:00.000Z\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Notification centre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "unreadOnly",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Notification centre"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/notifications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "notifications"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "unreadOnly",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Notification centre"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"64a616a6-b186-4884-96c0-033a3dc6513f\",\n      \"type\": \"LOGIN_ALERT\",\n      \"title\": \"New sign-in\",\n      \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n      \"link\": \"novabank://sessions\",\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:16:31.814Z\"\n    },\n    {\n      \"id\": \"79560c87-4884-4276-bb76-bd03d0602896\",\n      \"type\": \"SECURITY\",\n      \"title\": \"Welcome to NovaBank\",\n      \"body\": \"This is a simulated bank. No real money is involved.\",\n      \"link\": null,\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-22T18:16:29.449Z\"\n    }\n  ],\n  \"nextCursor\": null,\n  \"unreadCount\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark everything as read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "read-all"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Mark everything as read"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/notifications/read-all",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "notifications",
+                    "read-all"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Mark everything as read"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"updated\": 7\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark one notification as read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/:id/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                ":id",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Mark one notification as read"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/notifications/:id/read",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "notifications",
+                    ":id",
+                    "read"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "query": []
+                },
+                "description": "Mark one notification as read"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"64a616a6-b186-4884-96c0-033a3dc6513f\",\n  \"type\": \"LOGIN_ALERT\",\n  \"title\": \"New sign-in\",\n  \"body\": \"Your account was opened on iPhone 16 Pro. If this was not you, end the session now.\",\n  \"link\": \"novabank://sessions\",\n  \"isRead\": true,\n  \"createdAt\": \"2026-12-22T18:16:31.814Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Profile and preferences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "profile"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Profile and preferences"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "profile"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Profile and preferences"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:16:28.787Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"system\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit profile or preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "profile"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Edit profile or preferences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Bengaluru\",\n  \"theme\": \"dark\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "profile"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Edit profile or preferences",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"city\": \"Bengaluru\",\n  \"theme\": \"dark\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"1fba3c70-9876-49a9-abfc-8ed0bd693cc1\",\n  \"email\": \"aarav@demo.novabank.app\",\n  \"hasPin\": true,\n  \"memberSince\": \"2026-12-22T18:16:28.787Z\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": null,\n  \"city\": \"Bengaluru\",\n  \"theme\": \"dark\",\n  \"language\": \"en\",\n  \"loginAlerts\": true,\n  \"transactionAlerts\": true,\n  \"reminderAlerts\": true,\n  \"hideBalances\": false,\n  \"aiInsightsEnabled\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change password and sign out other devices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "profile",
+                "password"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Change password and sign out other devices",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"DemoPass2026\",\n  \"newPassword\": \"NewDemoPass2026\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set or change the app PIN",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile/pin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "profile",
+                "pin"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Set or change the app PIN",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"DemoPass2026\",\n  \"pin\": \"246810\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete the demo account and erase personal data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "profile",
+                "delete"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Delete the demo account and erase personal data",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"DemoPass2026\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device sessions",
+      "item": [
+        {
+          "name": "List signed-in devices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "List signed-in devices"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "List signed-in devices"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"ce63489a-10e4-4771-9a27-1079ff6a028e\",\n      \"deviceName\": \"iPhone 16 Pro\",\n      \"lastSeenAt\": \"2026-12-22T18:16:31.796Z\",\n      \"createdAt\": \"2026-12-22T18:16:31.796Z\",\n      \"isCurrent\": true\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sign out every other device",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/revoke-others",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "revoke-others"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Sign out every other device"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "status": "OK",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sessions/revoke-others",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sessions",
+                    "revoke-others"
+                  ],
+                  "variable": [],
+                  "query": []
+                },
+                "description": "Sign out every other device"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"revoked\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sign out one device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Sign out one device"
+          },
+          "response": []
+        },
+        {
+          "name": "Store the APNs token of this device",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sessions/current/push-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "current",
+                "push-token"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Store the APNs token of this device",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pushToken\": \"abababababababababababababababababababababababababababababababab\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

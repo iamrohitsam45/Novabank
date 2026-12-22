@@ -15,12 +15,16 @@ export const accountRepository = {
   },
 
   /**
-   * Locks rows with SELECT ... FOR UPDATE in a fixed (id) order, so two opposite transfers
-   * between the same accounts queue up instead of deadlocking.
+   * Locks rows in a fixed (id) order, so two opposite transfers between the same accounts queue
+   * up instead of deadlocking.
+   *
+   * NO KEY UPDATE still excludes every other balance change, but unlike plain FOR UPDATE it does
+   * not block foreign-key checks. Inserting a transaction row checks both accounts in column
+   * order, not id order, and with FOR UPDATE that could deadlock against this lock.
    */
   async lock(tx: Tx, ids: string[]): Promise<Map<string, BankAccount>> {
     const sorted = [...new Set(ids)].sort();
-    await tx.$queryRaw`SELECT id FROM bank_accounts WHERE id IN (${Prisma.join(sorted.map((id) => Prisma.sql`${id}::uuid`))}) ORDER BY id FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM bank_accounts WHERE id IN (${Prisma.join(sorted.map((id) => Prisma.sql`${id}::uuid`))}) ORDER BY id FOR NO KEY UPDATE`;
     const rows = await tx.bankAccount.findMany({ where: { id: { in: sorted } } });
     return new Map(rows.map((row) => [row.id, row]));
   },

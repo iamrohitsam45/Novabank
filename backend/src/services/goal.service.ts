@@ -20,7 +20,7 @@ async function getOwned(userId: string, id: string, client: Tx = db): Promise<Sa
 }
 
 async function lockGoal(tx: Tx, userId: string, id: string): Promise<SavingsGoal> {
-  await tx.$queryRaw`SELECT id FROM savings_goals WHERE id = ${id}::uuid FOR UPDATE`;
+  await tx.$queryRaw`SELECT id FROM savings_goals WHERE id = ${id}::uuid FOR NO KEY UPDATE`;
   return getOwned(userId, id, tx);
 }
 

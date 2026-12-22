@@ -40,7 +40,7 @@ export const accountService = {
   /** The first account gets simulated opening money, itself posted through the ledger. */
   async create(userId: string, input: CreateAccount, meta: RequestMeta) {
     const account = await db.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR NO KEY UPDATE`;
       const [open, ever] = await Promise.all([
         tx.bankAccount.count({ where: { userId, status: { not: 'CLOSED' } } }), tx.bankAccount.count({ where: { userId } }),
       ]);

@@ -162,10 +162,22 @@ describe('duplicates and concurrency', () => {
   it('never overdraws when many different transfers race', async () => {
     const tokens = await Promise.all(Array.from({ length: 12 }, () => alice.stepUp()));
     const responses = await Promise.all(tokens.map((stepUp) => alice.money('/transfers', toBob(3_000_00), { stepUp })));
-    expect(responses.filter((r) => r.status === 201)).toHaveLength(3);
-    expect(responses.filter((r) => r.status === 422)).toHaveLength(9);
+    expect(responses.map((r) => r.status).sort()).toEqual([...Array<number>(3).fill(201), ...Array<number>(9).fill(422)]);
     expect((await alice.balance()).availableMinor).toBe(1_000_00);
     expect((await bob.balance()).availableMinor).toBe(19_000_00);
+  });
+
+  it('does not deadlock when declines and transfers mix in both directions', async () => {
+    // Regression: declines insert rows whose foreign-key checks lock accounts in column order.
+    for (let round = 0; round < 3; round += 1) {
+      const jobs = await Promise.all(Array.from({ length: 8 }, async (_, i) => {
+        const [from, to] = i % 2 ? [alice, bob] : [bob, alice];
+        return { from, to, stepUp: await from.stepUp(), amountMinor: i % 4 < 2 ? 1_00 : 90_000_00 };
+      }));
+      const responses = await Promise.all(jobs.map(({ from, to, stepUp, amountMinor }) =>
+        from.money('/transfers', { sourceAccountId: from.accountId, destination: toNumber(to.accountNumber), amountMinor }, { stepUp })));
+      expect(responses.map((r) => r.status).sort()).toEqual([201, 201, 201, 201, 422, 422, 422, 422]);
+    }
   });
 
   it('does not deadlock on opposite transfers', async () => {

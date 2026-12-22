@@ -1,0 +1,33 @@
+# Render Blueprint. In Render: New > Blueprint > choose this repository, path infrastructure/render.yaml.
+# Plans and free-tier limits change. Check the prices Render shows before you confirm.
+services:
+  - type: web
+    name: novabank-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - { key: PORT, value: 4000 }
+      - { key: NODE_ENV, value: production }
+      - { key: TRUST_PROXY_HOPS, value: 1 }
+      # Must stay on: OTP codes are only delivered in API responses.
+      - { key: DEMO_MODE, value: 'true' }
+      - { key: PUBLIC_BASE_URL, value: 'https://novabank-api.onrender.com' }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: OTP_HMAC_SECRET, generateValue: true }
+      - { key: DATABASE_URL, fromDatabase: { name: novabank-db, property: connectionString } }
+      - { key: REDIS_URL, fromService: { type: keyvalue, name: novabank-redis, property: connectionString } }
+      - { key: AI_API_KEY, sync: false }
+  - type: keyvalue
+    name: novabank-redis
+    plan: free
+    ipAllowList: [] # Private network only.
+databases:
+  - name: novabank-db
+    plan: free
+    postgresMajorVersion: '16'
+    ipAllowList: []

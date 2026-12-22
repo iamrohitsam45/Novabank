@@ -1,0 +1,524 @@
+// NovaBank relational model.
+// Money is always BigInt minor units (paise). No floating point anywhere.
+// The ledger (ledger_entries) is the source of truth. bank_accounts.*_minor and
+// savings_goals.saved_minor are projections updated in the same DB transaction
+// and checked by `npm run ledger:verify`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  DELETED
+}
+
+enum AccountType {
+  SAVINGS
+  CURRENT
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+  CLOSED
+}
+
+enum LedgerAccountKind {
+  CUSTOMER_DEPOSIT
+  SAVINGS_GOAL
+  SYSTEM
+}
+
+enum EntryDirection {
+  DEBIT
+  CREDIT
+}
+
+enum TransactionType {
+  DEPOSIT
+  TRANSFER
+  BILL_PAYMENT
+  GOAL_CONTRIBUTION
+  GOAL_WITHDRAWAL
+  CARD_PURCHASE
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum Category {
+  SHOPPING
+  FOOD
+  TRAVEL
+  BILLS
+  ENTERTAINMENT
+  HEALTHCARE
+  SALARY
+  TRANSFERS
+  OTHERS
+}
+
+enum CardStatus {
+  ACTIVE
+  FROZEN
+  REPLACED
+}
+
+enum GoalStatus {
+  ACTIVE
+  COMPLETED
+  CLOSED
+}
+
+enum GoalKind {
+  EMERGENCY_FUND
+  NEW_CAR
+  VACATION
+  HOME_PURCHASE
+  EDUCATION
+  OTHER
+}
+
+enum BillerCategory {
+  ELECTRICITY
+  WATER
+  MOBILE
+  INTERNET
+  CREDIT_CARD
+  GAS
+}
+
+enum NotificationType {
+  LOGIN_ALERT
+  TRANSACTION
+  TRANSFER_SUCCESS
+  PAYMENT_FAILED
+  GOAL_REMINDER
+  BILL_REMINDER
+  CARD_STATUS
+  MONEY_REQUEST
+  SECURITY
+}
+
+enum OtpPurpose {
+  REGISTRATION
+  LOGIN
+  PASSWORD_RESET
+}
+
+enum MoneyRequestStatus {
+  PENDING
+  PAID
+  DECLINED
+}
+
+model User {
+  id               String     @id @default(uuid()) @db.Uuid
+  email            String     @unique
+  passwordHash     String     @map("password_hash")
+  pinHash          String?    @map("pin_hash")
+  status           UserStatus @default(PENDING_VERIFICATION)
+  failedLoginCount Int        @default(0) @map("failed_login_count")
+  lockedUntil      DateTime?  @map("locked_until") @db.Timestamptz(3)
+  failedPinCount   Int        @default(0) @map("failed_pin_count")
+  pinLockedUntil   DateTime?  @map("pin_locked_until") @db.Timestamptz(3)
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  profile          UserProfile?
+  bankAccounts     BankAccount[]
+  transactions     Transaction[]
+  beneficiaries    Beneficiary[]
+  cards            VirtualCard[]
+  goals            SavingsGoal[]
+  budgets          Budget[]
+  savedBillers     SavedBiller[]
+  billPayments     BillPayment[]
+  notifications    Notification[]
+  refreshTokens    RefreshToken[]
+  sessions         DeviceSession[]
+  otpChallenges    OtpChallenge[]
+  auditLogs        AuditLog[]
+  idempotencyKeys  IdempotencyKey[]
+  requestsSent     MoneyRequest[]   @relation("requester")
+  requestsReceived MoneyRequest[]   @relation("payer")
+
+  @@map("users")
+}
+
+model UserProfile {
+  userId              String   @id @map("user_id") @db.Uuid
+  fullName            String   @map("full_name")
+  phone               String?
+  city                String?
+  theme               String   @default("system")
+  language            String   @default("en")
+  loginAlerts         Boolean  @default(true) @map("login_alerts")
+  transactionAlerts   Boolean  @default(true) @map("transaction_alerts")
+  reminderAlerts      Boolean  @default(true) @map("reminder_alerts")
+  hideBalances        Boolean  @default(false) @map("hide_balances")
+  aiInsightsEnabled   Boolean  @default(false) @map("ai_insights_enabled")
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model LedgerAccount {
+  id        String            @id @default(uuid()) @db.Uuid
+  code      String            @unique
+  kind      LedgerAccountKind
+  name      String
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  bankAccount BankAccount?
+  goal        SavingsGoal?
+  entries     LedgerEntry[]
+
+  @@map("ledger_accounts")
+}
+
+model BankAccount {
+  id                      String        @id @default(uuid()) @db.Uuid
+  userId                  String        @map("user_id") @db.Uuid
+  ledgerAccountId         String        @unique @map("ledger_account_id") @db.Uuid
+  type                    AccountType
+  nickname                String
+  accountNumber           String        @unique @map("account_number")
+  status                  AccountStatus @default(ACTIVE)
+  currency                String        @default("INR") @db.Char(3)
+  availableMinor          BigInt        @default(0) @map("available_minor")
+  ledgerMinor             BigInt        @default(0) @map("ledger_minor")
+  dailyTransferLimitMinor BigInt        @default(20000000) @map("daily_transfer_limit_minor")
+  createdAt               DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt               DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  ledgerAccount LedgerAccount @relation(fields: [ledgerAccountId], references: [id], onDelete: Restrict)
+  outgoing      Transaction[] @relation("source")
+  incoming      Transaction[] @relation("destination")
+  cards         VirtualCard[]
+  beneficiaries Beneficiary[]
+  moneyRequests MoneyRequest[]
+
+  @@index([userId, status])
+  @@map("bank_accounts")
+}
+
+model Transaction {
+  id                   String            @id @default(uuid()) @db.Uuid
+  reference            String            @unique
+  type                 TransactionType
+  status               TransactionStatus
+  category             Category
+  amountMinor          BigInt            @map("amount_minor")
+  currency             String            @default("INR") @db.Char(3)
+  description          String
+  remarks              String?
+  counterpartyName     String?           @map("counterparty_name")
+  initiatorId          String            @map("initiator_id") @db.Uuid
+  sourceAccountId      String?           @map("source_account_id") @db.Uuid
+  destinationAccountId String?           @map("destination_account_id") @db.Uuid
+  goalId               String?           @map("goal_id") @db.Uuid
+  cardId               String?           @map("card_id") @db.Uuid
+  failureCode          String?           @map("failure_code")
+  settlesAt            DateTime?         @map("settles_at") @db.Timestamptz(3)
+  completedAt          DateTime?         @map("completed_at") @db.Timestamptz(3)
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  initiator          User          @relation(fields: [initiatorId], references: [id], onDelete: Restrict)
+  sourceAccount      BankAccount?  @relation("source", fields: [sourceAccountId], references: [id], onDelete: Restrict)
+  destinationAccount BankAccount?  @relation("destination", fields: [destinationAccountId], references: [id], onDelete: Restrict)
+  goal               SavingsGoal?  @relation(fields: [goalId], references: [id], onDelete: Restrict)
+  card               VirtualCard?  @relation(fields: [cardId], references: [id], onDelete: Restrict)
+  entries            LedgerEntry[]
+  billPayment        BillPayment?
+
+  @@index([sourceAccountId, createdAt(sort: Desc), id])
+  @@index([destinationAccountId, createdAt(sort: Desc), id])
+  @@index([cardId, createdAt(sort: Desc)])
+  @@index([goalId, createdAt(sort: Desc)])
+  @@index([status, settlesAt])
+  @@map("transactions")
+}
+
+model LedgerEntry {
+  id              String         @id @default(uuid()) @db.Uuid
+  transactionId   String         @map("transaction_id") @db.Uuid
+  ledgerAccountId String         @map("ledger_account_id") @db.Uuid
+  direction       EntryDirection
+  amountMinor     BigInt         @map("amount_minor")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  transaction   Transaction   @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  ledgerAccount LedgerAccount @relation(fields: [ledgerAccountId], references: [id], onDelete: Restrict)
+
+  @@index([ledgerAccountId, createdAt])
+  @@index([transactionId])
+  @@map("ledger_entries")
+}
+
+model Beneficiary {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  bankAccountId String   @map("bank_account_id") @db.Uuid
+  name          String
+  nickname      String?
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bankAccount BankAccount @relation(fields: [bankAccountId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, bankAccountId])
+  @@map("beneficiaries")
+}
+
+model MoneyRequest {
+  id          String             @id @default(uuid()) @db.Uuid
+  requesterId String             @map("requester_id") @db.Uuid
+  payerId     String             @map("payer_id") @db.Uuid
+  accountId   String             @map("account_id") @db.Uuid
+  amountMinor BigInt             @map("amount_minor")
+  note        String?
+  status      MoneyRequestStatus @default(PENDING)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  resolvedAt  DateTime?          @map("resolved_at") @db.Timestamptz(3)
+
+  requester User        @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  payer     User        @relation("payer", fields: [payerId], references: [id], onDelete: Cascade)
+  account   BankAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([payerId, status])
+  @@index([requesterId, createdAt])
+  @@map("money_requests")
+}
+
+/// Only a fictional "DEMO" identifier is stored. There is no PAN and no CVV.
+model VirtualCard {
+  id                       String     @id @default(uuid()) @db.Uuid
+  userId                   String     @map("user_id") @db.Uuid
+  accountId                String     @map("account_id") @db.Uuid
+  demoIdentifier           String     @unique @map("demo_identifier")
+  cardholderName           String     @map("cardholder_name")
+  expiryMonth              Int        @map("expiry_month")
+  expiryYear               Int        @map("expiry_year")
+  status                   CardStatus @default(ACTIVE)
+  perTransactionLimitMinor BigInt     @default(5000000) @map("per_transaction_limit_minor")
+  monthlyLimitMinor        BigInt     @default(20000000) @map("monthly_limit_minor")
+  onlineEnabled            Boolean    @default(true) @map("online_enabled")
+  internationalEnabled     Boolean    @default(false) @map("international_enabled")
+  replacedById             String?    @unique @map("replaced_by_id") @db.Uuid
+  createdAt                DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  account      BankAccount   @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  replacedBy   VirtualCard?  @relation("replacement", fields: [replacedById], references: [id])
+  replaces     VirtualCard?  @relation("replacement")
+  transactions Transaction[]
+
+  @@index([userId, status])
+  @@map("virtual_cards")
+}
+
+model SavingsGoal {
+  id              String     @id @default(uuid()) @db.Uuid
+  userId          String     @map("user_id") @db.Uuid
+  ledgerAccountId String     @unique @map("ledger_account_id") @db.Uuid
+  name            String
+  kind            GoalKind   @default(OTHER)
+  targetMinor     BigInt     @map("target_minor")
+  savedMinor      BigInt     @default(0) @map("saved_minor")
+  targetDate      DateTime   @map("target_date") @db.Date
+  status          GoalStatus @default(ACTIVE)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  ledgerAccount LedgerAccount @relation(fields: [ledgerAccountId], references: [id], onDelete: Restrict)
+  transactions  Transaction[]
+
+  @@index([userId, status])
+  @@map("savings_goals")
+}
+
+model Budget {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  category   Category
+  limitMinor BigInt   @map("limit_minor")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+  @@map("budgets")
+}
+
+model Biller {
+  id       String         @id @default(uuid()) @db.Uuid
+  code     String         @unique
+  name     String
+  category BillerCategory
+
+  savedBillers SavedBiller[]
+  payments     BillPayment[]
+
+  @@index([category])
+  @@map("billers")
+}
+
+model SavedBiller {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @map("user_id") @db.Uuid
+  billerId           String   @map("biller_id") @db.Uuid
+  consumerNumber     String   @map("consumer_number")
+  nickname           String
+  dueDay             Int?     @map("due_day")
+  typicalAmountMinor BigInt?  @map("typical_amount_minor")
+  lastRemindedOn     DateTime? @map("last_reminded_on") @db.Date
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  biller   Biller        @relation(fields: [billerId], references: [id], onDelete: Restrict)
+  payments BillPayment[]
+
+  @@unique([userId, billerId, consumerNumber])
+  @@map("saved_billers")
+}
+
+model BillPayment {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  billerId       String   @map("biller_id") @db.Uuid
+  savedBillerId  String?  @map("saved_biller_id") @db.Uuid
+  transactionId  String   @unique @map("transaction_id") @db.Uuid
+  consumerNumber String   @map("consumer_number")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  biller      Biller       @relation(fields: [billerId], references: [id], onDelete: Restrict)
+  savedBiller SavedBiller? @relation(fields: [savedBillerId], references: [id], onDelete: SetNull)
+  transaction Transaction  @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("bill_payments")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc), id])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model DeviceSession {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  deviceId        String    @map("device_id")
+  deviceName      String    @map("device_name")
+  ipAddress       String?   @map("ip_address")
+  pushToken       String?   @map("push_token")
+  devicePublicKey String?   @map("device_public_key")
+  lastSeenAt      DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  revokedAt       DateTime? @map("revoked_at") @db.Timestamptz(3)
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@index([userId, deviceId])
+  @@map("device_sessions")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  sessionId String    @map("session_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session DeviceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model OtpChallenge {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  purpose    OtpPurpose
+  codeHash   String     @map("code_hash")
+  attempts   Int        @default(0)
+  expiresAt  DateTime   @map("expires_at") @db.Timestamptz(3)
+  consumedAt DateTime?  @map("consumed_at") @db.Timestamptz(3)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+  @@map("otp_challenges")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @map("user_id") @db.Uuid
+  action    String
+  entity    String?
+  entityId  String?  @map("entity_id")
+  outcome   String   @default("SUCCESS")
+  metadata  Json?
+  ipAddress String?  @map("ip_address")
+  requestId String?  @map("request_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+model IdempotencyKey {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  key            String
+  scope          String
+  requestHash    String   @map("request_hash")
+  responseStatus Int?     @map("response_status")
+  responseBody   Json?    @map("response_body")
+  expiresAt      DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}

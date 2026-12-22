@@ -1,0 +1,12 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: Include the request ID from the error if there is one. Do not paste tokens. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, placeholder: iOS 18.2 on iPhone 16, app 1.0.0 }

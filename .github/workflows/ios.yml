@@ -1,0 +1,54 @@
+name: iOS
+on:
+  push:
+    branches: [main, develop]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core logic (swift test)
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+        working-directory: ios
+
+  app:
+    name: Build and simulator tests
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose an iPhone simulator
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r, ds in sorted(json.load(sys.stdin)['devices'].items(), reverse=True) if 'iOS' in r for d in ds if d['name'].startswith('iPhone')))")
+          echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
+      - name: Build
+        run: >
+          xcodebuild build-for-testing -project ios/NovaBank-iOS/NovaBank.xcodeproj -scheme NovaBank
+          -destination "$DESTINATION" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Unit tests
+        # Snapshot references depend on the simulator, so they are checked locally.
+        run: >
+          xcodebuild test-without-building -project ios/NovaBank-iOS/NovaBank.xcodeproj -scheme NovaBank
+          -destination "$DESTINATION" -derivedDataPath build -only-testing:NovaBankTests
+          -skip-testing:NovaBankTests/SnapshotTests -skip-testing:NovaBankTests/PlatformTests/testKeychainRoundTrip
+          -resultBundlePath unit.xcresult CODE_SIGNING_ALLOWED=NO
+      - name: UI tests
+        run: >
+          xcodebuild test-without-building -project ios/NovaBank-iOS/NovaBank.xcodeproj -scheme NovaBank
+          -destination "$DESTINATION" -derivedDataPath build -only-testing:NovaBankUITests
+          -resultBundlePath ui.xcresult CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-results, path: '*.xcresult', if-no-files-found: ignore }

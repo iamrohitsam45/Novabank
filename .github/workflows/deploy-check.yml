@@ -1,0 +1,26 @@
+name: Deployment check
+# Run by hand after a deploy. Render deploys main by itself once its checks pass.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Public API address, for example https://novabank-api.onrender.com
+        required: true
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_URL: ${{ inputs.base_url }}
+    steps:
+      - name: Database and Redis are ready
+        run: curl -fsS --retry 10 --retry-delay 6 --retry-all-errors "$BASE_URL/api/v1/health/ready"
+      - name: HTTPS and security headers
+        run: |
+          headers=$(curl -fsSI "$BASE_URL/api/v1/health")
+          echo "$headers" | grep -i strict-transport-security
+          echo "$headers" | grep -i 'x-content-type-options: nosniff'
+      - name: Private data needs a token
+        run: test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/api/v1/accounts")" = 401

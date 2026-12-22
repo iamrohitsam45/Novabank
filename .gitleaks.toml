@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+# Fixed test-only values that never protect anything real.
+[allowlist]
+paths = ['''backend/tests/env\.ts''', '''backend/docs/.*\.json''']

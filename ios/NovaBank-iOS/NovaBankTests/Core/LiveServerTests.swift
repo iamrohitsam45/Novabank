@@ -84,4 +84,20 @@ private let liveURL = ProcessInfo.processInfo.environment["NOVABANK_API"].flatMa
         try await world.session.save(tokens)
         await #expect(throws: AppError.sessionExpired) { try await world.dependencies.accounts.accounts() }
     }
+
+    #if canImport(Darwin) // Foundation on Linux cannot open WebSockets.
+    @Test(.timeLimit(.minutes(1))) func realTimeEventsArrive() async throws {
+        let world = try await signIn("kabir@demo.novabank.app")
+        let client = RealtimeClient(baseURL: try #require(liveURL), session: world.session)
+        let listener = Task { () -> RealtimeEvent? in
+            for await event in client.events() { return event }
+            return nil
+        }
+        try await Task.sleep(for: .seconds(1)) // Time to connect.
+        let card = try #require(try await world.dependencies.cards.cards().first)
+        _ = try await world.dependencies.cards.setFrozen(id: card.id, !card.isFrozen)
+        #expect(await listener.value == .notificationCreated)
+        _ = try await world.dependencies.cards.setFrozen(id: card.id, card.isFrozen)
+    }
+    #endif
 }

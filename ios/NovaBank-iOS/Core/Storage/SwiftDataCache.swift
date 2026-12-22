@@ -21,7 +21,8 @@ actor SwiftDataCache: CacheStore {
     private var store: (any SecureStore)?
 
     static func make(store: any SecureStore) async throws -> SwiftDataCache {
-        let configuration = ModelConfiguration("NovaBankCache", cloudKitDatabase: .none)
+        // Private to the app: not in the widget's shared container, and never in iCloud.
+        let configuration = ModelConfiguration("NovaBankCache", groupContainer: .none, cloudKitDatabase: .none)
         let cache = SwiftDataCache(modelContainer: try ModelContainer(for: CachedPayload.self, configurations: configuration))
         await cache.use(store)
         return cache

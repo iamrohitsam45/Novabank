@@ -1,83 +1,122 @@
 # NovaBank
 
-A simulated digital bank: a SwiftUI iPhone app, a Node.js API and a double-entry ledger in PostgreSQL.
+A simulated digital bank for iPhone, built with SwiftUI and Swift 6 on a TypeScript API and a double-entry PostgreSQL ledger. It focuses on the hard parts of a finance app: dropped connections, duplicate payments, racing requests and stolen tokens.
 
-> **This is a portfolio project, not a bank.** It holds no licence or certification, connects to no real bank and moves no real money. Do not enter real bank details or a password you use elsewhere.
+> **A portfolio project, not a bank.** No licence, no real accounts, no real money. Do not enter real bank details or a password you use elsewhere.
 
-## What it demonstrates
+<p align="center">
+  <img src="docs/media/novabank-demo.gif" width="270" alt="NovaBank in the iPhone simulator: sending money with a PIN, freezing a card, viewing spending charts and logging out">
+</p>
+<p align="center"><em>Sending money, freezing a card, browsing transactions and spending. Shown at double speed with the built-in demo server.</em></p>
 
-| Area | Highlights |
+## Features
+
+- **Accounts:** savings and current accounts, hidden balances, PDF statements
+- **Payments:** transfers, beneficiaries, money requests, bills and receipts, each confirmed with a PIN or Face ID
+- **Cards:** fictional virtual cards with freeze, limits, and online and international controls
+- **Planning:** spending charts, budgets, savings goals, insights and plain-language transaction search
+- **Security:** one-time codes for new devices, automatic lock, signed-in device list, app-switcher privacy cover
+- **Apple platform:** widgets, Live Activity for transfers in review, Siri Shortcuts, Spotlight, deep links, light and dark mode, VoiceOver support
+
+## Engineering highlights
+
+| Area | What it does |
 |---|---|
-| Payments | Double-entry ledger, exactly-once transfers through idempotency keys, row locks tested with racing requests, balances rebuilt and checked from ledger entries |
-| Security | Argon2id, 15-minute access tokens, refresh rotation with theft detection, single-use confirmation for each payment, biometric confirmation signed by the Secure Enclave |
-| iOS | Swift 6 strict concurrency, MVVM with Clean Architecture, coordinator navigation, encrypted offline cache, widgets, Live Activity, App Intents |
-| Quality | 91 backend tests on real PostgreSQL and Redis, 72 Swift tests (3 against a live backend), API docs generated from the route table |
+| **Exactly-once payments** | The idempotency key commits in the same database transaction as the payment. After a lost response, the app retries with the same key |
+| **Double-entry ledger** | Every payment is one debit and one credit. The database rejects unbalanced entries, and balances can be rebuilt from history |
+| **Safe under load** | Row locks in a fixed order, tested with racing transfers that must never overdraw or deadlock |
+| **Session security** | Argon2id, 15-minute access tokens, single-use refresh tokens with theft detection |
+| **Biometric payments** | Face ID unlocks a Secure Enclave key that signs a server challenge, so the app cannot just claim success |
+| **Offline reading** | Encrypted cache, clearly labelled as out of date. Payments are never queued |
 
-## Quick start
+## Tech stack
 
-You need Docker, Node.js 22.12 or later, and Xcode 16 or later.
+| | |
+|---|---|
+| **iOS** | Swift 6 strict concurrency, SwiftUI, Observation, SwiftData, Swift Charts, WidgetKit, ActivityKit, App Intents, CryptoKit. iOS 17+, no third-party packages |
+| **Backend** | Node.js 22, Express 5, TypeScript, Prisma, PostgreSQL 16, Redis, Socket.IO, Zod |
+| **Quality** | Jest, Supertest, Swift Testing, XCTest, GitHub Actions, Docker |
 
-```bash
-# 1. Backend
-cd backend
-cp .env.example .env
-# Put a different value in JWT_ACCESS_SECRET and OTP_HMAC_SECRET (run twice):
-openssl rand -hex 32
-docker compose up -d --build            # API on http://localhost:4000, docs on /docs
-docker compose exec api node dist/prisma/seed.js
-
-# 2. App
-open ../ios/NovaBank-iOS/NovaBank.xcodeproj   # choose an iPhone simulator, press Run
+```mermaid
+flowchart LR
+  V[SwiftUI views] --> VM[ViewModels] --> R[Repositories] --> N[Networking]
+  N -- HTTPS --> A[Express API]
+  A --> P[(PostgreSQL ledger)]
+  A --> C[(Redis)]
+  A -. live events .-> N
 ```
 
-No backend at hand? In Xcode, choose Product > Scheme > Edit Scheme > Run > Arguments and tick `-demoServer`. The app then uses a small in-memory server.
+## Run it
+
+### App only
+Needs Xcode 16 or later. No backend required.
+
+1. Open `ios/NovaBank-iOS/NovaBank.xcodeproj`.
+2. Go to **Product > Scheme > Edit Scheme > Run > Arguments** and tick `-demoServer`.
+3. Choose an iPhone simulator and press **Cmd+R**.
+
+### With the backend
+Also needs Docker.
+
+```bash
+cd backend
+cp .env.example .env
+openssl rand -hex 32    # run twice: one value each for JWT_ACCESS_SECRET and OTP_HMAC_SECRET in .env
+docker compose up -d --build
+docker compose exec api node dist/prisma/seed.js
+```
+
+The API runs on `http://localhost:4000`, with interactive docs at `/docs`. Untick `-demoServer` and run the app again.
 
 ### Demo sign-in
 
 | Email | Password | PIN |
 |---|---|---|
-| aarav@demo.novabank.app | `DemoPass2026` | `246810` |
-| diya@demo.novabank.app | `DemoPass2026` | `246810` |
-| kabir@demo.novabank.app | `DemoPass2026` | `246810` |
+| `aarav@demo.novabank.app` | `DemoPass2026` | `246810` |
+| `diya@demo.novabank.app` (backend only) | `DemoPass2026` | `246810` |
+| `kabir@demo.novabank.app` (backend only) | `DemoPass2026` | `246810` |
 
-All three are fictional. The one-time code is shown in the app because no SMS provider is connected.
+All three people are fictional. One-time codes appear in the app, because no SMS provider is connected.
 
-## Repository
+## Tests
+
+```bash
+cd ios && swift test                      # 73 tests: domain, networking, ViewModels
+cd backend && npm ci && npm run test:coverage   # 91 tests, needs PostgreSQL and Redis
+```
+
+Setup for the backend, simulator and device tests is in the [testing guide](docs/testing.md). [Development progress](DEVELOPMENT_PROGRESS.md) lists what has and has not been verified.
+
+## Project structure
 
 ```text
-ios/                 iOS app, widget extension, Swift package for fast tests, scripts
-backend/             Express API, Prisma schema, migrations, seed, tests, generated API docs
+ios/                 App, widgets, tests and a Swift package for fast logic tests
+backend/             API, database schema, migrations, demo data, tests, generated API docs
 infrastructure/      Render blueprint
-docs/                Guides below
-.github/             CI workflows, issue and pull request templates
+docs/                Guides
+.github/             CI workflows and templates
 ```
 
 ## Documentation
 
-- [Architecture, diagrams and decisions](docs/architecture.md)
-- [Database and ER diagram](docs/database.md)
-- [API guide](docs/api.md), [OpenAPI](backend/docs/openapi.json), [Postman collection](backend/docs/NovaBank.postman_collection.json)
-- [Threat model](docs/threat-model.md) and [security review](docs/security-review.md)
-- [Testing](docs/testing.md) and [Instruments profiling](docs/profiling.md)
-- [Deploy the backend to Render](docs/deployment-backend.md) and [the app to TestFlight](docs/deployment-ios.md)
-- [Environment variables](docs/environment.md) and [troubleshooting](docs/troubleshooting.md)
-- [Demonstration script](docs/demo.md) and [interview preparation](docs/interview-prep.md)
-- [Progress, verification status and blockers](DEVELOPMENT_PROGRESS.md)
+| Topic | Guides |
+|---|---|
+| **Design** | [Architecture and decisions](docs/architecture.md) · [Database](docs/database.md) · [API](docs/api.md) · [OpenAPI](backend/docs/openapi.json) · [Postman](backend/docs/NovaBank.postman_collection.json) |
+| **Security** | [Threat model](docs/threat-model.md) · [Security review](docs/security-review.md) · [Policy](SECURITY.md) |
+| **Quality** | [Testing](docs/testing.md) · [Profiling](docs/profiling.md) · [Troubleshooting](docs/troubleshooting.md) |
+| **Shipping** | [Backend on Render](docs/deployment-backend.md) · [TestFlight](docs/deployment-ios.md) · [Environment variables](docs/environment.md) |
+| **Taking part** | [Contributing](CONTRIBUTING.md) · [Demo script](docs/demo.md) |
 
 ## Known limitations
 
-- **Demo codes only.** OTPs are returned in API responses. Real delivery needs an SMS or email provider.
-- **Push and universal links need a paid Apple team.** Without one, the app shows local notifications while connected and opens `novabank://` links.
-- **Hindi is partial.** Navigation and common actions are translated. Longer text and server messages are English.
-- **One currency.** Everything is INR, with months and days counted in Indian time.
-- **Real-time events assume one API instance.** Several instances need the Socket.IO Redis adapter.
-- **No certificate pinning.** See the security review for this and other accepted risks.
+- Not deployed. One-time codes are demo only, returned by the API.
+- Push notifications, universal links and TestFlight need a paid Apple developer account.
+- Hindi covers navigation and common actions. Everything else is English.
+- All amounts are in INR, and months follow Indian time.
+- Live events assume one API instance, and there is no certificate pinning.
 
-## Possible next steps
-
-Scheduled and recurring payments, statement export as CSV, a Socket.IO Redis adapter, signing-key rotation, OpenTelemetry tracing, iPad layouts, full Hindi localisation.
+**Next:** scheduled payments, CSV statements, signing-key rotation, tracing, iPad layouts, full Hindi.
 
 ## Licence
 
 [MIT](LICENSE)
-# Novabank

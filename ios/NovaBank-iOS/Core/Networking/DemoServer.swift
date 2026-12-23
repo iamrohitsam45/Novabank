@@ -155,19 +155,19 @@ actor DemoServer: HTTPTransport {
             ]] as JSON
         case ("GET", "goals", _, _): return ["items": [goal()]]
         case ("POST", "goals", _, "contribute"):
-            _ = try debit(amount, title: "Saved to Emergency fund", category: "TRANSFERS", type: "GOAL_CONTRIBUTION")
+            _ = try debit(amount, title: "Saved to Emergency fund", category: "TRANSFERS", type: "GOAL_CONTRIBUTION", from: body["accountId"])
             goalSaved += amount
             return ["goal": goal()]
         case ("POST", "goals", _, "withdraw"):
             guard goalSaved >= amount else { throw Failure(status: 422, code: "INSUFFICIENT_GOAL_FUNDS", message: "The goal does not hold that much money.") }
             goalSaved -= amount
-            current += amount
+            credit(amount, to: body["accountId"])
             return ["goal": goal()]
         case ("POST", "goals", _, _): return goal()
 
         case ("GET", "billers", "saved", _): return ["items": [["id": Self.id(31), "nickname": "Home electricity", "consumerNumber": "DEMO-770812", "biller": biller(), "dueDay": 10, "nextDueDate": "2027-01-10", "typicalAmountMinor": 1_850_00] as JSON]]
         case ("GET", "billers", _, _): return ["items": [biller()]]
-        case ("POST", "bill-payments", _, _): return try debit(amount, title: "Demo City Power", category: "BILLS", type: "BILL_PAYMENT")
+        case ("POST", "bill-payments", _, _): return try debit(amount, title: "Demo City Power", category: "BILLS", type: "BILL_PAYMENT", from: body["accountId"])
         case ("GET", "bill-payments", _, _):
             return ["items": transactions.filter { $0["type"] as? String == "BILL_PAYMENT" }.map { ["id": $0["id"] ?? "", "biller": biller(), "consumerNumber": "DEMO-770812", "transaction": $0] as JSON }]
 
@@ -232,15 +232,22 @@ actor DemoServer: HTTPTransport {
 
     private func transfer(_ body: JSON, _ amount: Int64) throws -> JSON {
         let destination = body["destination"] as? JSON
-        guard destination?["kind"] as? String == "OWN_ACCOUNT" else { return try debit(amount, title: "Transfer to Diya Sharma", category: "TRANSFERS", type: "TRANSFER") }
-        let result = try debit(amount, title: "Transfer to Savings", category: "TRANSFERS", type: "TRANSFER", direction: "INTERNAL")
-        savings += amount
+        guard destination?["kind"] as? String == "OWN_ACCOUNT" else { return try debit(amount, title: "Transfer to Diya Sharma", category: "TRANSFERS", type: "TRANSFER", from: body["sourceAccountId"]) }
+        let result = try debit(amount, title: isSavings(destination?["accountId"]) ? "Transfer to Savings" : "Transfer to Everyday", category: "TRANSFERS", type: "TRANSFER", direction: "INTERNAL", from: body["sourceAccountId"])
+        credit(amount, to: destination?["accountId"])
         return result
     }
 
-    private func debit(_ amount: Int64, title: String, category: String, type: String, direction: String = "DEBIT") throws -> JSON {
-        guard amount > 0, current >= amount else { throw Failure(status: 422, code: "INSUFFICIENT_FUNDS", message: "There is not enough available balance.") }
-        current -= amount
+    private func isSavings(_ accountID: Any?) -> Bool { accountID as? String == Self.id(3) }
+
+    private func credit(_ amount: Int64, to accountID: Any?) {
+        if isSavings(accountID) { savings += amount } else { current += amount }
+    }
+
+    /// Card payments pass no account: the demo card belongs to Everyday.
+    private func debit(_ amount: Int64, title: String, category: String, type: String, direction: String = "DEBIT", from accountID: Any? = nil) throws -> JSON {
+        guard amount > 0, (isSavings(accountID) ? savings : current) >= amount else { throw Failure(status: 422, code: "INSUFFICIENT_FUNDS", message: "There is not enough available balance.") }
+        credit(-amount, to: accountID)
         nextID += 1
         let item = Self.transaction(id: Self.id(nextID), title: title, category: category, type: type, amount: amount, direction: direction, date: .now)
         transactions.insert(item, at: 0)

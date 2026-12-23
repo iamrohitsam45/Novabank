@@ -274,6 +274,17 @@ import FoundationNetworking
         #expect(try await world.dependencies.accounts.dashboard().value.current == Money(minor: 82_450_75 - 250_50))
     }
 
+    @Test func demoServerDebitsTheChosenAccount() async throws {
+        let dependencies = try await signedInWorld().dependencies
+        let before = try await dependencies.accounts.dashboard().value
+        let savings = try #require(before.accounts.first { $0.kind == .savings })
+        let draft = TransferDraft(sourceAccountID: savings.id, destination: .beneficiary(id: "x"), amount: Money(minor: 2_500_00))
+        _ = try await dependencies.transfers.transfer(draft, confirmation: dependencies.stepUp.confirm(pin: DemoServer.pin), key: IdempotencyKey())
+        let after = try await dependencies.accounts.dashboard().value
+        #expect(after.savings == before.savings - draft.amount)
+        #expect(after.current == before.current)
+    }
+
     @Test func looksUpAnAccountNumberAndForgetsItWhenEdited() async throws {
         let model = SendMoneyModel(dependencies: try await signedInWorld().dependencies, revision: DataRevision(), prefill: TransferPrefill(accountNumber: "NOVA1000000032", amount: Money(minor: 500_00)))
         await model.load()

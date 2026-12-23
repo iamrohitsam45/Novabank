@@ -2,6 +2,8 @@ import Foundation
 
 enum AppError: Error, Equatable, Sendable {
     case offline
+    /// The device may be online, but nothing answered at the server's address. The request was not sent.
+    case serverUnreachable
     case timedOut
     /// The request may have reached the server, but no answer came back.
     case connectionLost
@@ -15,6 +17,7 @@ enum AppError: Error, Equatable, Sendable {
     var message: String {
         switch self {
         case .offline: "You are offline. Connect to the internet and try again."
+        case .serverUnreachable: "Cannot reach the NovaBank server. Check that it is running, then try again."
         case .timedOut: "This is taking too long. Please try again."
         case .connectionLost: "The connection dropped. Please try again."
         case .sessionExpired: "Your session has ended. Please sign in again."

@@ -35,7 +35,7 @@ private let ok = (200, #"{"value":1}"#)
         await #expect(throws: AppError.server(status: 422, code: "INSUFFICIENT_FUNDS", message: "Message for INSUFFICIENT_FUNDS")) { try await declined.send(endpoint) }
         let garbled = makeClient(StubTransport { _, _ in (200, "<html>") }, session: session)
         await #expect(throws: AppError.invalidResponse) { try await garbled.send(endpoint) }
-        for (code, expected) in [(URLError.Code.notConnectedToInternet, AppError.offline), (.timedOut, .timedOut), (.networkConnectionLost, .connectionLost)] {
+        for (code, expected) in [(URLError.Code.notConnectedToInternet, AppError.offline), (.cannotConnectToHost, .serverUnreachable), (.timedOut, .timedOut), (.networkConnectionLost, .connectionLost)] {
             let client = makeClient(StubTransport { _, _ in throw URLError(code) }, session: session)
             await #expect(throws: expected) { try await client.send(endpoint) }
         }

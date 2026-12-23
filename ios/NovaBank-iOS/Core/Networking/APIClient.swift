@@ -112,7 +112,8 @@ struct APIClient: Sendable {
         guard let urlError = error as? URLError else { return AppError.connectionLost }
         return switch urlError.code {
         case .cancelled: CancellationError()
-        case .notConnectedToInternet, .dataNotAllowed, .cannotFindHost, .cannotConnectToHost: AppError.offline
+        case .notConnectedToInternet, .dataNotAllowed: AppError.offline
+        case .cannotFindHost, .cannotConnectToHost: AppError.serverUnreachable
         case .timedOut: AppError.timedOut
         default: AppError.connectionLost
         }

@@ -112,7 +112,7 @@ struct RemoteAccountRepository: AccountRepository {
             let dto = try await api.send(NovaBankAPI.dashboard())
             await cache.save(dto, for: .dashboard)
             return Synced(value: try dto.toDomain(), syncedAt: .now, isFromCache: false)
-        } catch let error as AppError where [.offline, .timedOut, .connectionLost].contains(error) {
+        } catch let error as AppError where [.offline, .serverUnreachable, .timedOut, .connectionLost].contains(error) {
             guard let cached = await cache.load(DashboardDTO.self, for: .dashboard) else { throw error }
             return Synced(value: try cached.value.toDomain(), syncedAt: cached.savedAt, isFromCache: true)
         }

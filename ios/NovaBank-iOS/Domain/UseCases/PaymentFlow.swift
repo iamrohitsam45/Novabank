@@ -64,7 +64,7 @@ final class PaymentFlow<Output: Sendable> {
             let output = try await submit(token, key)
             phase = .succeeded(output)
             onSuccess(output)
-        } catch let error as AppError where error == .offline {
+        } catch let error as AppError where error == .offline || error == .serverUnreachable {
             phase = previous
             confirmationError = error.message
         } catch let error as AppError where !error.isOutcomeUnknown {
